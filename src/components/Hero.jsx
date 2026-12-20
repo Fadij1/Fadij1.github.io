@@ -4,7 +4,6 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import NeuralNetBackground from './fx/NeuralNetBackground';
 import RotatingWord from './fx/RotatingWord';
 
-const ROLES = ['intelligent systems', 'embedded firmware', 'AI agents', 'full-stack apps', 'network protocols'];
 
 const container = {
   hidden: {},
@@ -38,7 +37,7 @@ export default function Hero() {
             {personalInfo.name}
             <span className="block mt-5 text-[1.75rem] sm:text-5xl xl:text-[3.5rem] leading-[1.1] whitespace-nowrap text-secondary-content">
               builds{' '}
-              <RotatingWord words={ROLES} className="text-primary" />
+              <RotatingWord words={personalInfo.rotatingWords} className="text-primary" />
             </span>
           </motion.h1>
 

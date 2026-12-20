@@ -81,13 +81,6 @@
   .kbd {
     @apply inline-flex items-center justify-center min-w-[1.4rem] px-1.5 py-px rounded border border-border-color bg-muted font-mono text-[0.7rem] text-primary-content;
   }
-
-  /* Editorial drop cap for the first paragraph of a note */
-  .dropcap::first-letter {
-    @apply font-serif text-primary float-left mr-3 mt-1;
-    font-size: 4.2rem;
-    line-height: 0.8;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -56,20 +56,22 @@ export default function NeuralNetBackground({ className = '' }) {
   return (
     <figure className={className}>
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="w-full h-auto" fill="none" aria-hidden="true">
-        {/* Weights */}
-        {EDGES.map(({ l, s, t, weight }, i) => (
-          <motion.line
-            key={`w-${l}-${s}-${t}`}
-            x1={layerX(l)} y1={nodeY(l, s)} x2={layerX(l + 1)} y2={nodeY(l + 1, t)}
-            className="stroke-secondary-content"
-            strokeWidth={0.6 + weight * 0.6}
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 0.12 + weight * 0.18 }}
-            transition={{ duration: 1.4, delay: 0.3 + l * 0.3 + (i % 10) * 0.03 }}
-          />
-        ))}
+        {/* Weights: solid hairlines whose opacity follows the weight; the whole layer fades in */}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }}>
+          {EDGES.map(({ l, s, t, weight }) => (
+            <line
+              key={`w-${l}-${s}-${t}`}
+              x1={layerX(l)} y1={nodeY(l, s)} x2={layerX(l + 1)} y2={nodeY(l + 1, t)}
+              className="stroke-secondary-content"
+              strokeOpacity={0.14 + weight * 0.2}
+              strokeWidth="1"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </motion.g>
 
-        {/* Forward pass */}
+        {/* Forward pass: active connections glow, and a signal travels along each one */}
         {!reduceMotion &&
           EDGES.filter(({ l, s, t }) => isActive(l, s) && isActive(l + 1, t)).map(({ l, s, t }) => {
             const x1 = layerX(l), y1 = nodeY(l, s), x2 = layerX(l + 1), y2 = nodeY(l + 1, t);
@@ -78,13 +80,15 @@ export default function NeuralNetBackground({ className = '' }) {
                 <motion.line
                   x1={x1} y1={y1} x2={x2} y2={y2}
                   className="stroke-primary"
-                  strokeWidth="1.2"
-                  initial={{ pathLength: 0, opacity: 0.9 }}
-                  animate={{ pathLength: 1, opacity: [0.9, 0.9, 0] }}
-                  transition={{ duration: STEP * 2.4, delay: l * STEP, ease: 'easeOut' }}
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 0.85, 0.85, 0] }}
+                  transition={{ duration: STEP * 2.6, times: [0, 0.2, 0.6, 1], delay: l * STEP, ease: 'easeInOut' }}
                 />
                 <motion.circle
-                  r="2.5"
+                  r="3"
                   className="fill-primary"
                   initial={{ cx: x1, cy: y1, opacity: 0 }}
                   animate={{ cx: x2, cy: y2, opacity: [0, 1, 1, 0] }}
@@ -94,36 +98,36 @@ export default function NeuralNetBackground({ className = '' }) {
             );
           })}
 
-        {/* Neurons */}
-        {LAYERS.map((count, l) =>
-          Array.from({ length: count }, (_, i) => {
-            const cx = layerX(l);
-            const cy = nodeY(l, i);
-            return (
-              <g key={`n-${l}-${i}`}>
-                <motion.circle
-                  cx={cx} cy={cy} r="7"
-                  className="fill-background stroke-secondary-content/60"
-                  strokeWidth="1"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 220, damping: 20, delay: 0.2 + l * 0.25 + i * 0.05 }}
-                  style={{ transformOrigin: `${cx}px ${cy}px` }}
-                />
-                {!reduceMotion && isActive(l, i) && (
-                  <motion.circle
-                    key={`fire-${epoch}`}
+        {/* Neurons (drawn last so they sit on top of the lines) */}
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.15 }}>
+          {LAYERS.map((count, l) =>
+            Array.from({ length: count }, (_, i) => {
+              const cx = layerX(l);
+              const cy = nodeY(l, i);
+              return (
+                <g key={`n-${l}-${i}`}>
+                  <circle
                     cx={cx} cy={cy} r="7"
-                    className="fill-primary"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 1, 0.25] }}
-                    transition={{ duration: 1.2, delay: l === 0 ? 0 : l * STEP - 0.05 }}
+                    className="fill-background stroke-secondary-content"
+                    strokeOpacity="0.6"
+                    strokeWidth="1"
+                    vectorEffect="non-scaling-stroke"
                   />
-                )}
-              </g>
-            );
-          })
-        )}
+                  {!reduceMotion && isActive(l, i) && (
+                    <motion.circle
+                      key={`fire-${epoch}`}
+                      cx={cx} cy={cy} r="7"
+                      className="fill-primary"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: [0, 1, 0.25] }}
+                      transition={{ duration: 1.2, delay: l === 0 ? 0 : l * STEP - 0.05 }}
+                    />
+                  )}
+                </g>
+              );
+            })
+          )}
+        </motion.g>
       </svg>
       <figcaption className="mt-6 flex items-center justify-between gap-4 border-t border-border-color pt-4">
         <span className="font-serif italic text-secondary-content">Fig. 1 — a forward pass</span>

@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight } from 'lucide-react';
+import { personalInfo } from '../data/portfolioData';
 
 // Small note under the logo pointing visitors to the terminal easter egg.
 export default function TerminalHint({ show, onOpen, onDismiss }) {
@@ -23,9 +24,9 @@ export default function TerminalHint({ show, onOpen, onDismiss }) {
             >
               <X size={14} />
             </button>
-            <p className="font-serif italic text-xl text-primary leading-none mb-2">Psst —</p>
+            <p className="font-serif italic text-xl text-primary leading-none mb-2">{personalInfo.terminalHint.title}</p>
             <p className="text-sm text-body-content leading-relaxed">
-              there's a working terminal tucked behind <span className="font-medium text-primary-content">Fady.dev</span>.
+              {personalInfo.terminalHint.message}
               <span className="hidden md:inline"> Click it, or press <kbd className="kbd">`</kbd></span>
             </p>
             <button

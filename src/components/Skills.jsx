@@ -8,7 +8,7 @@ export default function Skills() {
       <div className="container mx-auto px-6 max-w-6xl grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
           <SectionHeading
-            index="05"
+            index="04"
             eyebrow="Skills"
             title="Skills and tools"
             subtitle="Languages, frameworks and tools I reach for."

@@ -6,7 +6,6 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
-import Notes from './components/notes/Notes';
 import Footer from './components/Footer';
 import TechMarquee from './components/TechMarquee';
 import ScrollProgress from './components/fx/ScrollProgress';
@@ -22,7 +21,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [isDark, setIsDark] = useState(() => localStorage.getItem('theme') !== 'light');
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
-  // Remembered per visit (sessionStorage), so every new visit gets the hint again
+  // Whether the terminal was opened this visit (only hides the pulsing dot on the logo)
   const [terminalDiscovered, setTerminalDiscovered] = useState(
     () => sessionStorage.getItem('terminalDiscovered') === 'true'
   );
@@ -48,16 +47,16 @@ function App() {
     sessionStorage.setItem('terminalDiscovered', 'true');
   }, []);
 
-  // On each visit, point people at the terminal easter egg shortly after the page loads
+  // On every page load, point people at the terminal easter egg shortly after the intro
   useEffect(() => {
-    if (loading || terminalDiscovered) return;
+    if (loading) return;
     const show = setTimeout(() => setHintVisible(true), HINT_DELAY_MS);
     const hide = setTimeout(() => setHintVisible(false), HINT_DELAY_MS + HINT_DURATION_MS);
     return () => {
       clearTimeout(show);
       clearTimeout(hide);
     };
-  }, [loading, terminalDiscovered]);
+  }, [loading]);
 
   // Keyboard shortcut: ` or Ctrl/Cmd+K opens the terminal
   useEffect(() => {
@@ -107,7 +106,6 @@ function App() {
             <About />
             <Projects />
             <Experience />
-            <Notes />
             <Skills />
             <Contact />
           </main>

@@ -2,6 +2,13 @@ export const personalInfo = {
   name: "Fady John Fayek", 
 //  studentId: "22P0051",
   headline: "Software Engineering Student building AI, Embedded, Networking, and Full-Stack Systems",
+  // Hero line "builds ..." cycles through these, in order
+  rotatingWords: ["intelligent systems", "AI agents", "full-stack apps"],
+  // Pop-up under the Fady.dev logo pointing visitors to the hidden terminal
+  terminalHint: {
+    title: "Psst —",
+    message: "there's a working terminal tucked behind Fady.dev.",
+  },
   email: "fadijohn9@gmail.com", 
   phone: "+201211483304", 
   dateOfBirth: "2004-02-21", 

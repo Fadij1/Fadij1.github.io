@@ -32,7 +32,7 @@ export default function Contact() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="eyebrow flex items-center gap-3 mb-8">
-            <span className="text-primary">06</span>
+            <span className="text-primary">05</span>
             <span className="h-px w-8 bg-border-color" />
             Contact
           </p>
