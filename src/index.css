@@ -3,88 +3,95 @@
 @tailwind utilities;
 
 @layer base {
-  /* Colors are "R G B" channels so Tailwind can apply opacity modifiers. */
+  /* Navy & brass palette. Colors are "R G B" channels so Tailwind can apply opacity. */
   :root {
     color-scheme: light;
-    --color-background: 249 250 251; /* gray-50 */
-    --color-surface: 255 255 255;    /* white */
-    --color-muted: 243 244 246;      /* gray-100 */
-    --color-text-primary: 17 24 39;  /* gray-900 */
-    --color-text-body: 55 65 81;     /* gray-700 */
-    --color-text-secondary: 75 85 99; /* gray-600 */
-    --color-border: 229 231 235;     /* gray-200 */
-    --color-primary: 14 116 144;     /* cyan-700 */
-    --color-secondary: 37 99 235;    /* blue-600 */
-    --color-scrollbar: 209 213 219;  /* gray-300 */
-    --color-scrollbar-hover: 156 163 175; /* gray-400 */
+    --color-background: 244 241 234;    /* cream #f4f1ea */
+    --color-surface: 250 248 245;       /* cards */
+    --color-muted: 233 231 225;
+    --color-text-primary: 20 33 61;     /* navy #14213d */
+    --color-text-body: 69 79 99;
+    --color-text-secondary: 92 100 120; /* #5c6478 */
+    --color-border: 221 216 204;        /* #ddd8cc */
+    --color-primary: 154 116 50;        /* brass #9a7432 */
+    --color-on-primary: 255 255 255;    /* text on brass buttons */
+    --color-secondary: 58 84 140;       /* muted navy-blue */
+    --color-scrollbar: 221 216 204;
+    --color-scrollbar-hover: 190 183 168;
   }
 
   .dark {
     color-scheme: dark;
-    --color-background: 3 7 18;      /* gray-950 */
-    --color-surface: 17 24 39;       /* gray-900 */
-    --color-muted: 17 24 39;         /* gray-900 */
-    --color-text-primary: 255 255 255;
-    --color-text-body: 209 213 219;  /* gray-300 */
-    --color-text-secondary: 156 163 175; /* gray-400 */
-    --color-border: 31 41 55;        /* gray-800 */
-    --color-primary: 34 211 238;     /* cyan-400 */
-    --color-secondary: 59 130 246;   /* blue-500 */
-    --color-scrollbar: 31 41 55;     /* gray-800 */
-    --color-scrollbar-hover: 55 65 81; /* gray-700 */
+    --color-background: 12 20 36;       /* midnight navy #0c1424 */
+    --color-surface: 20 30 50;          /* #141e32 */
+    --color-muted: 16 25 42;
+    --color-text-primary: 232 228 218;  /* warm ivory #e8e4da */
+    --color-text-body: 199 197 191;
+    --color-text-secondary: 141 149 168; /* #8d95a8 */
+    --color-border: 30 42 64;           /* #1e2a40 */
+    --color-primary: 212 176 106;       /* brass #d4b06a */
+    --color-on-primary: 12 20 36;       /* navy text on brass */
+    --color-secondary: 122 150 205;
+    --color-scrollbar: 30 42 64;
+    --color-scrollbar-hover: 46 62 92;
   }
 
   body {
     background-color: rgb(var(--color-background));
     color: rgb(var(--color-text-primary));
     @apply antialiased font-sans overflow-x-hidden transition-colors duration-300;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  /* Faint paper grain over everything */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark body::after {
+    opacity: 0.05;
   }
 }
 
 @layer components {
-  /* Cursor-following glow + glowing border. Pair with trackSpotlight() on mousemove. */
-  .spotlight {
-    position: relative;
-    isolation: isolate;
+  /* Underline that draws in on hover */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s ease;
   }
-  .spotlight::before,
-  .spotlight::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s ease;
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
   }
-  .spotlight::before {
-    z-index: -1;
-    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(var(--color-primary) / 0.10), transparent 45%);
-  }
-  .spotlight::after {
-    padding: 1px;
-    background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgb(var(--color-primary) / 0.7), transparent 45%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-  .spotlight:hover::before,
-  .spotlight:hover::after {
-    opacity: 1;
+
+  /* Small mono label used for eyebrows and metadata */
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-secondary-content;
   }
 
   /* Keyboard key chip */
   .kbd {
-    @apply inline-flex items-center justify-center min-w-[1.5rem] px-1.5 py-0.5 rounded border border-border-color bg-muted font-mono text-[0.7rem] text-primary-content shadow-[inset_0_-1px_0_rgb(var(--color-border))];
+    @apply inline-flex items-center justify-center min-w-[1.4rem] px-1.5 py-px rounded border border-border-color bg-muted font-mono text-[0.7rem] text-primary-content;
+  }
+
+  /* Editorial drop cap for the first paragraph of a note */
+  .dropcap::first-letter {
+    @apply font-serif text-primary float-left mr-3 mt-1;
+    font-size: 4.2rem;
+    line-height: 0.8;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-aurora,
-  .animate-aurora-slow,
-  .animate-gradient-x,
-  .animate-spin-slow {
+  .animate-marquee {
     animation: none !important;
   }
 }
@@ -95,7 +102,18 @@
   }
 }
 
-/* Custom scrollbar for an engineering feel */
+/* Keyboard focus: a fine accent outline instead of the browser default */
+:focus-visible {
+  outline: 1px solid rgb(var(--color-primary));
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgb(var(--color-primary) / 0.2);
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }

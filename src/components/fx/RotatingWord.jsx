@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Cycles through words with a soft slide + blur transition.
-export default function RotatingWord({ words, interval = 2600, className = '' }) {
+// Cycles through words with a soft vertical slide.
+export default function RotatingWord({ words, interval = 2800, className = '' }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -11,15 +11,15 @@ export default function RotatingWord({ words, interval = 2600, className = '' })
   }, [words.length, interval]);
 
   return (
-    <span className={`relative block ${className}`}>
-      <AnimatePresence mode="wait">
+    <span className={`relative inline-block overflow-hidden align-bottom whitespace-nowrap pb-[0.15em] -mb-[0.15em] pr-[0.1em] ${className}`}>
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={words[index]}
-          className="block text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-gradient-x pb-2"
-          initial={{ y: '40%', opacity: 0, filter: 'blur(8px)' }}
-          animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-          exit={{ y: '-40%', opacity: 0, filter: 'blur(8px)' }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-block"
+          initial={{ y: '100%', opacity: 0 }}
+          animate={{ y: '0%', opacity: 1 }}
+          exit={{ y: '-100%', opacity: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           {words[index]}
         </motion.span>

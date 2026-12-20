@@ -6,8 +6,8 @@ import './index.css'
 // A little hello for anyone who opens DevTools
 console.log(
   '%c> Fady.dev %c\nCurious? There\'s a hidden terminal: press ` or Ctrl+K, or click the Fady.dev logo.',
-  'color:#22d3ee;font:700 16px "Fira Code",monospace;',
-  'color:#9ca3af;font:12px "Fira Code",monospace;'
+  'color:#b8955a;font:italic 20px "Instrument Serif",Georgia,serif;',
+  'color:#8f897f;font:12px "JetBrains Mono",monospace;'
 )
 
 ReactDOM.createRoot(document.getElementById('root')).render(

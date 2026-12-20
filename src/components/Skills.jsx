@@ -1,47 +1,43 @@
 import { motion } from 'framer-motion';
 import { skills } from '../data/portfolioData';
 import SectionHeading from './fx/SectionHeading';
-import { trackSpotlight } from './fx/spotlight';
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 bg-surface/30">
-      <div className="container mx-auto px-6 max-w-5xl">
-        <SectionHeading center index="06" eyebrow="Skills" title="Technical Arsenal" subtitle="Languages, frameworks, and tools I use to build systems." />
+    <section id="skills" className="py-28 md:py-36 border-t border-border-color">
+      <div className="container mx-auto px-6 max-w-6xl grid lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-4">
+          <SectionHeading
+            index="05"
+            eyebrow="Skills"
+            title="Skills and tools"
+            subtitle="Languages, frameworks and tools I reach for."
+            className=""
+          />
+        </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {Object.entries(skills).map(([category, skillList], index) => (
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              key={category} 
-              onMouseMove={trackSpotlight}
-              className="spotlight bg-surface border border-border-color rounded-xl p-8"
+        <dl className="lg:col-span-8 border-t border-border-color">
+          {Object.entries(skills).map(([category, list], index) => (
+            <motion.div
+              key={category}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, delay: index * 0.06 }}
+              className="grid sm:grid-cols-12 gap-2 sm:gap-6 py-6 border-b border-border-color"
             >
-              <h3 className="text-xl font-bold text-primary-content mb-6 flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-primary inline-block"></span>
-                {category}
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {skillList.map((skill, i) => (
-                  <motion.span
-                    key={skill}
-                    initial={{ opacity: 0, y: 8 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 + i * 0.04 }}
-                    whileHover={{ y: -3 }}
-                    className="px-4 py-2 bg-background border border-border-color text-body-content rounded-lg text-sm font-medium hover:border-primary/50 hover:text-primary hover:shadow-md hover:shadow-primary/10 transition-colors cursor-default"
-                  >
-                    {skill}
-                  </motion.span>
+              <dt className="sm:col-span-4 eyebrow pt-1">{category}</dt>
+              <dd className="sm:col-span-8 flex flex-wrap gap-y-1 leading-relaxed">
+                {list.map((skill, i) => (
+                  <span key={skill} className="whitespace-nowrap">
+                    <span className="text-body-content hover:text-primary transition-colors cursor-default">{skill}</span>
+                    {i < list.length - 1 && <span className="text-border-color mx-2.5">/</span>}
+                  </span>
                 ))}
-              </div>
+              </dd>
             </motion.div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

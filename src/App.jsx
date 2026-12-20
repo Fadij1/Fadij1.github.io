@@ -1,18 +1,16 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import PersonalInfo from './components/PersonalInfo';
+import About from './components/About';
 import LoadingScreen from './components/LoadingScreen';
-import Services from './components/Services';
-import GithubStats from './components/GithubStats';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
-import ScrollToTop from './components/ScrollToTop';
-import Blog from './components/Blog';
+import Notes from './components/notes/Notes';
 import Footer from './components/Footer';
 import TechMarquee from './components/TechMarquee';
 import ScrollProgress from './components/fx/ScrollProgress';
+import ScrollToTop from './components/ScrollToTop';
 import { useState, useEffect, useCallback } from 'react';
 import InteractiveTerminal from './components/InteractiveTerminal';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
@@ -24,8 +22,9 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [isDark, setIsDark] = useState(() => localStorage.getItem('theme') !== 'light');
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  // Remembered per visit (sessionStorage), so every new visit gets the hint again
   const [terminalDiscovered, setTerminalDiscovered] = useState(
-    () => localStorage.getItem('terminalDiscovered') === 'true'
+    () => sessionStorage.getItem('terminalDiscovered') === 'true'
   );
   const [hintVisible, setHintVisible] = useState(false);
 
@@ -46,10 +45,10 @@ function App() {
     setIsTerminalOpen(true);
     setHintVisible(false);
     setTerminalDiscovered(true);
-    localStorage.setItem('terminalDiscovered', 'true');
+    sessionStorage.setItem('terminalDiscovered', 'true');
   }, []);
 
-  // Point new visitors at the terminal easter egg shortly after the page loads
+  // On each visit, point people at the terminal easter egg shortly after the page loads
   useEffect(() => {
     if (loading || terminalDiscovered) return;
     const show = setTimeout(() => setHintVisible(true), HINT_DELAY_MS);
@@ -81,7 +80,7 @@ function App() {
       </AnimatePresence>
 
       {!loading && (
-        <div className="min-h-screen transition-colors duration-300 bg-background text-primary-content selection:bg-primary/30 selection:text-primary-content">
+        <div className="min-h-screen transition-colors duration-300 bg-background text-primary-content">
           <ScrollProgress />
           <Navbar
             toggleTheme={toggleTheme}
@@ -105,12 +104,10 @@ function App() {
           <main>
             <Hero />
             <TechMarquee />
-            <PersonalInfo />
-            <Services />
-            <GithubStats />
+            <About />
             <Projects />
-            <Blog />
             <Experience />
+            <Notes />
             <Skills />
             <Contact />
           </main>

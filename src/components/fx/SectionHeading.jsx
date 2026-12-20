@@ -1,31 +1,30 @@
 import { motion } from 'framer-motion';
 
-// Editorial-style section heading: "01 —— EYEBROW", title, subtitle; blurs in on scroll.
-export default function SectionHeading({ index, eyebrow, title, subtitle, icon, center = false, className = 'mb-12' }) {
+// Editorial section heading: "01 —— About", a serif title and an optional subtitle.
+export default function SectionHeading({ index, eyebrow, title, subtitle, className = 'mb-14' }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className={`${className} ${center ? 'text-center' : ''}`}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
     >
-      <div className={`flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-primary mb-3 ${center ? 'justify-center' : ''}`}>
-        <span>{index}</span>
+      <div className="eyebrow flex items-center gap-3 mb-5">
+        <span className="text-primary">{index}</span>
         <motion.span
-          className="h-px w-10 bg-primary/60 origin-left"
+          className="h-px w-8 bg-border-color origin-left"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
         />
         <span>{eyebrow}</span>
       </div>
-      <h2 className={`text-3xl md:text-4xl font-bold text-primary-content mb-2 tracking-tight flex items-center gap-3 ${center ? 'justify-center' : ''}`}>
-        {icon}
+      <h2 className="font-serif font-normal text-4xl md:text-5xl leading-[1.05] tracking-tight text-primary-content">
         {title}
       </h2>
-      {subtitle && <p className="text-secondary-content">{subtitle}</p>}
+      {subtitle && <p className="mt-4 text-secondary-content max-w-md leading-relaxed">{subtitle}</p>}
     </motion.div>
   );
 }

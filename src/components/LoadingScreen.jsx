@@ -1,35 +1,34 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal } from 'lucide-react';
+import { useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { personalInfo } from '../data/portfolioData';
 
+// A short, quiet intro: the name, a hairline that draws across, then fade out.
 export default function LoadingScreen({ onComplete }) {
-  const [text, setText] = useState('');
-  const fullText = "> Fady.dev initializing...\n> Loading modules...\n> Establishing connection...\n> Welcome.";
-
   useEffect(() => {
-    let i = 0;
-    const typing = setInterval(() => {
-      setText(fullText.slice(0, i));
-      i++;
-      if (i > fullText.length) {
-        clearInterval(typing);
-        setTimeout(onComplete, 800); // Wait a moment before hiding
-      }
-    }, 40);
-    return () => clearInterval(typing);
+    const id = setTimeout(onComplete, 1500);
+    return () => clearTimeout(id);
   }, [onComplete]);
 
   return (
-    <motion.div 
-      className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center text-primary font-mono"
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.5 }}
+    <motion.div
+      className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center"
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.6, ease: 'easeInOut' }}
     >
-      <Terminal size={48} className="mb-6 animate-pulse" />
-      <div className="w-80 h-32 whitespace-pre-wrap text-left text-sm md:text-base">
-        {text}
-        <span className="animate-ping">_</span>
-      </div>
+      <motion.p
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="font-serif text-3xl md:text-4xl text-primary-content"
+      >
+        {personalInfo.name}
+      </motion.p>
+      <motion.span
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 1.1, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
+        className="mt-5 h-px w-40 bg-primary origin-left"
+      />
     </motion.div>
   );
 }

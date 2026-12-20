@@ -21,8 +21,9 @@ export default {
         'body-content': 'rgb(var(--color-text-body) / <alpha-value>)',
         'secondary-content': 'rgb(var(--color-text-secondary) / <alpha-value>)',
 
-        // Brand/Accent colors (darker shades in light mode for contrast)
+        // Accent colors
         primary: 'rgb(var(--color-primary) / <alpha-value>)',
+        'on-primary': 'rgb(var(--color-on-primary) / <alpha-value>)',
         secondary: 'rgb(var(--color-secondary) / <alpha-value>)',
       },
       keyframes: {
@@ -30,29 +31,14 @@ export default {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
         },
-        'gradient-x': {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
-        aurora: {
-          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
-          '33%': { transform: 'translate(40px, -60px) scale(1.1)' },
-          '66%': { transform: 'translate(-30px, 30px) scale(0.95)' },
-        },
-        'spin-slow': {
-          to: { transform: 'rotate(360deg)' },
-        },
       },
       animation: {
-        marquee: 'marquee 45s linear infinite',
-        'gradient-x': 'gradient-x 6s ease infinite',
-        aurora: 'aurora 18s ease-in-out infinite',
-        'aurora-slow': 'aurora 26s ease-in-out infinite reverse',
-        'spin-slow': 'spin-slow 6s linear infinite',
+        marquee: 'marquee 70s linear infinite',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['Fira Code', 'monospace'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       }
     },
   },

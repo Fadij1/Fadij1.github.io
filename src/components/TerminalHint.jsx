@@ -1,45 +1,40 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight } from 'lucide-react';
 
-// Speech-bubble callout under the logo pointing visitors to the terminal easter egg.
+// Small note under the logo pointing visitors to the terminal easter egg.
 export default function TerminalHint({ show, onOpen, onDismiss }) {
   return (
     <AnimatePresence>
       {show && (
         <motion.div
-          initial={{ opacity: 0, y: -8, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8, scale: 0.95 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-          className="absolute left-0 top-full mt-4 w-[17.5rem] z-50 origin-top-left"
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute left-0 top-full mt-5 w-[17rem] z-50"
           role="status"
         >
-          <motion.div
-            animate={{ y: [0, -4, 0] }}
-            transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
-            className="relative rounded-xl border border-primary/40 bg-surface p-4 pr-8 shadow-xl shadow-primary/10"
-          >
-            <span className="absolute -top-[7px] left-6 w-3 h-3 rotate-45 bg-surface border-l border-t border-primary/40" />
+          <div className="relative rounded-xl border border-border-color bg-surface p-5 pr-9 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.18)]">
+            <span className="absolute -top-[6px] left-8 w-2.5 h-2.5 rotate-45 bg-surface border-l border-t border-border-color" />
             <button
               onClick={onDismiss}
               aria-label="Dismiss hint"
-              className="absolute top-2 right-2 p-1 rounded text-secondary-content hover:text-primary-content transition-colors"
+              className="absolute top-3 right-3 p-1 rounded text-secondary-content hover:text-primary-content transition-colors"
             >
               <X size={14} />
             </button>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary mb-1.5">// psst… easter egg</p>
+            <p className="font-serif italic text-xl text-primary leading-none mb-2">Psst —</p>
             <p className="text-sm text-body-content leading-relaxed">
-              There's a working terminal hidden here. Click{' '}
-              <span className="font-semibold text-primary-content">Fady.dev</span>
-              <span className="hidden md:inline"> or press <kbd className="kbd">`</kbd></span> to open it.
+              there's a working terminal tucked behind <span className="font-medium text-primary-content">Fady.dev</span>.
+              <span className="hidden md:inline"> Click it, or press <kbd className="kbd">`</kbd></span>
             </p>
             <button
               onClick={onOpen}
-              className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-primary hover:gap-2.5 transition-all"
+              className="group mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary-content hover:text-primary transition-colors"
             >
-              $ ./open-terminal <ArrowRight size={12} />
+              Open it <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
             </button>
-          </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

@@ -2,8 +2,9 @@ import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { X, Terminal } from 'lucide-react';
 import { personalInfo, projects, skills } from '../data/portfolioData';
+import { notes } from '../data/notes';
 
-const COMMANDS = ['help', 'ls', 'ls projects', 'ls skills', 'cat about.txt', 'cat contact.txt', 'whoami', 'neofetch', 'theme', 'open github', 'open linkedin', 'open resume', 'echo', 'date', 'clear', 'exit'];
+const COMMANDS = ['help', 'ls', 'ls projects', 'ls skills', 'ls notes', 'cat about.txt', 'cat contact.txt', 'whoami', 'neofetch', 'theme', 'open github', 'open linkedin', 'open resume', 'echo', 'date', 'clear', 'exit'];
 
 export default function InteractiveTerminal({ isOpen, onClose, onToggleTheme }) {
   const [history, setHistory] = useState([
@@ -62,7 +63,7 @@ export default function InteractiveTerminal({ isOpen, onClose, onToggleTheme }) 
         case 'help':
           output = [
             'Available commands:',
-            '  ls [projects|skills]   List directory contents',
+            '  ls [projects|skills|notes]  List directory contents',
             '  cat <file>             Read file content',
             '  whoami                 Print current user info',
             '  neofetch               System info, FadyOS style',
@@ -77,7 +78,7 @@ export default function InteractiveTerminal({ isOpen, onClose, onToggleTheme }) 
           ].join('\n');
           break;
         case 'ls':
-          output = 'projects/   skills/   about.txt   contact.txt';
+          output = 'projects/   skills/   notes/   about.txt   contact.txt';
           break;
         case 'cat about.txt':
           output = `Name: ${personalInfo.name}\nHeadline: ${personalInfo.headline}\nLocation: ${personalInfo.location}`;
@@ -90,6 +91,9 @@ export default function InteractiveTerminal({ isOpen, onClose, onToggleTheme }) 
           break;
         case 'ls projects':
           output = projects.map(p => `- ${p.title} (${p.category})`).join('\n');
+          break;
+        case 'ls notes':
+          output = notes.map((n, i) => `${String(i + 1).padStart(2, '0')}  ${n.title}  (${n.date})`).join('\n') + '\n\nOpen one from the Notes section, or visit #note/<slug>.';
           break;
         case 'ls skills':
           output = Object.entries(skills).map(([category, items]) => `${category}:\n  ${items.join(', ')}`).join('\n\n');
