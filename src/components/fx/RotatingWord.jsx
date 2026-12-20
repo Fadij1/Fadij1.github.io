@@ -11,7 +11,7 @@ export default function RotatingWord({ words, interval = 2800, className = '' })
   }, [words.length, interval]);
 
   return (
-    <span className={`relative inline-block overflow-hidden align-bottom whitespace-nowrap pb-[0.15em] -mb-[0.15em] pr-[0.1em] ${className}`}>
+    <span className={`relative inline-block overflow-x-visible overflow-y-clip align-bottom whitespace-nowrap pb-[0.15em] -mb-[0.15em] pr-[0.1em] ${className}`}>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={words[index]}
