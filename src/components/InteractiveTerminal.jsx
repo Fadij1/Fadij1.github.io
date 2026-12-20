@@ -3,12 +3,16 @@ import { motion } from 'framer-motion';
 import { X, Terminal } from 'lucide-react';
 import { personalInfo, projects, skills } from '../data/portfolioData';
 
-export default function InteractiveTerminal({ isOpen, onClose }) {
+const COMMANDS = ['help', 'ls', 'ls projects', 'ls skills', 'cat about.txt', 'cat contact.txt', 'whoami', 'neofetch', 'theme', 'open github', 'open linkedin', 'open resume', 'echo', 'date', 'clear', 'exit'];
+
+export default function InteractiveTerminal({ isOpen, onClose, onToggleTheme }) {
   const [history, setHistory] = useState([
     { type: 'system', text: 'Welcome to FadyOS v1.0.0' },
     { type: 'system', text: 'Type "help" to see available commands.' }
   ]);
   const [input, setInput] = useState('');
+  const [commandLog, setCommandLog] = useState([]);
+  const [logIndex, setLogIndex] = useState(-1);
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -25,13 +29,52 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const handleCommand = (e) => {
+    if (e.key === 'Escape') {
+      onClose();
+      return;
+    }
+    // Up/Down: walk through previous commands
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (!commandLog.length) return;
+      const next = e.key === 'ArrowUp'
+        ? Math.min(logIndex + 1, commandLog.length - 1)
+        : Math.max(logIndex - 1, -1);
+      setLogIndex(next);
+      setInput(next === -1 ? '' : commandLog[commandLog.length - 1 - next]);
+      return;
+    }
+    // Tab: complete a command
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const typed = input.toLowerCase();
+      const match = typed && COMMANDS.find((c) => c.startsWith(typed));
+      if (match) setInput(match);
+      return;
+    }
     if (e.key === 'Enter' && input.trim()) {
       const cmd = input.trim().toLowerCase();
       let output = '';
+      setCommandLog((prev) => [...prev, input.trim()]);
+      setLogIndex(-1);
 
       switch (cmd) {
         case 'help':
-          output = 'Available commands: \n  ls        List directory contents\n  cat <file> Read file content\n  whoami    Print current user info\n  clear     Clear terminal output';
+          output = [
+            'Available commands:',
+            '  ls [projects|skills]   List directory contents',
+            '  cat <file>             Read file content',
+            '  whoami                 Print current user info',
+            '  neofetch               System info, FadyOS style',
+            '  theme                  Toggle light / dark theme',
+            '  open <github|linkedin|resume>',
+            '  echo <text>            Print text',
+            '  date                   Show the current date',
+            '  clear                  Clear terminal output',
+            '  exit                   Close the terminal (or press Esc)',
+            '',
+            'Tip: use ↑/↓ for history and Tab to autocomplete.',
+          ].join('\n');
           break;
         case 'ls':
           output = 'projects/   skills/   about.txt   contact.txt';
@@ -58,8 +101,46 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
         case 'exit':
           onClose();
           return;
+        case 'neofetch':
+          output = [
+            '   ______      guest@fady.dev',
+            '  / ____/      -------------',
+            ' / /_          OS: FadyOS v1.0.0 (React + Vite)',
+            '/ __/          Host: ' + personalInfo.name,
+            '/_/            Location: ' + personalInfo.location,
+            '               Focus: AI · Embedded · Networking · Full-Stack',
+            '               Projects: ' + projects.length,
+            '               Skills: ' + Object.values(skills).flat().length,
+            '               Uptime: since 2004',
+          ].join('\n');
+          break;
+        case 'theme':
+          onToggleTheme?.();
+          output = 'Theme toggled.';
+          break;
+        case 'open github':
+        case 'open linkedin':
+        case 'open resume': {
+          const target = cmd.split(' ')[1];
+          const url = { github: personalInfo.github, linkedin: personalInfo.linkedin, resume: personalInfo.resumeUrl }[target];
+          window.open(url, '_blank', 'noopener,noreferrer');
+          output = `Opening ${target}...`;
+          break;
+        }
+        case 'date':
+          output = new Date().toString();
+          break;
+        case 'sudo':
+        case 'sudo su':
+        case 'sudo rm -rf /':
+          output = 'guest is not in the sudoers file. This incident will be reported. 🙂';
+          break;
         default:
-          if (cmd.startsWith('cat ')) {
+          if (cmd.startsWith('echo ')) {
+            output = input.trim().slice(5);
+          } else if (cmd.startsWith('open ')) {
+            output = 'open: try github, linkedin or resume';
+          } else if (cmd.startsWith('cat ')) {
             output = `cat: ${cmd.replace('cat ', '')}: No such file or directory`;
           } else {
             output = `Command not found: ${cmd}. Type "help" for a list of commands.`;

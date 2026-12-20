@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { Workflow, Code2, Cpu } from 'lucide-react';
+import SectionHeading from './fx/SectionHeading';
+import { trackSpotlight } from './fx/spotlight';
 
 export default function Services() {
   const services = [
@@ -21,12 +23,9 @@ export default function Services() {
   ];
 
   return (
-    <section id="services" className="py-24 bg-surface border-y border-gray-800">
+    <section id="services" className="py-24 bg-surface border-y border-border-color">
       <div className="container mx-auto px-6 max-w-6xl">
-        <div className="mb-12 text-center">
-          <h2 className="text-3xl font-bold text-white mb-2">Services & Expertise</h2>
-          <p className="text-gray-400">Freelance solutions and technical consulting.</p>
-        </div>
+        <SectionHeading center index="02" eyebrow="Services" title="Services & Expertise" subtitle="Freelance solutions and technical consulting." />
         <div className="grid md:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <motion.div
@@ -35,13 +34,18 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-background border border-gray-800 p-6 rounded-xl hover:border-primary transition-colors group"
+              onMouseMove={trackSpotlight}
+              whileHover={{ y: -6 }}
+              className="spotlight bg-background border border-border-color p-6 rounded-xl transition-colors group"
             >
-              <div className="text-gray-400 group-hover:text-primary transition-colors mb-4">
-                {service.icon}
+              <div className="flex items-start justify-between mb-4">
+                <div className="p-3 rounded-lg bg-primary/10 text-primary group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                  {service.icon}
+                </div>
+                <span className="font-mono text-xs text-secondary-content/60">0{index + 1}</span>
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">{service.description}</p>
+              <h3 className="text-xl font-bold text-primary-content mb-3">{service.title}</h3>
+              <p className="text-secondary-content text-sm leading-relaxed">{service.description}</p>
             </motion.div>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import { personalInfo } from '../data/portfolioData';
 import { Mail } from 'lucide-react';
+import SectionHeading from './fx/SectionHeading';
 
 // Official Authentic LinkedIn Solid Logo
 const LinkedinIcon = ({ size = 24 }) => (
@@ -19,24 +20,33 @@ export default function Contact() {
   return (
     <section id="contact" className="py-32 bg-background relative overflow-hidden">
       {/* Decorative gradient */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 blur-[100px] rounded-full pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 pointer-events-none">
+        <div className="absolute inset-0 bg-primary/15 blur-[100px] rounded-full animate-aurora" />
+        <div className="absolute inset-0 translate-x-1/3 bg-secondary/15 blur-[100px] rounded-full animate-aurora-slow" />
+      </div>
 
       <div className="container mx-auto px-6 relative z-10 text-center max-w-2xl">
-        <h2 className="text-4xl font-bold text-white mb-6">Let's Build Something.</h2>
-        <p className="text-gray-400 text-lg mb-10">
+        <SectionHeading
+          center
+          index="07"
+          eyebrow="Contact"
+          className="mb-6"
+          title={<span className="text-4xl md:text-5xl">Let's Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-gradient-x">Something.</span></span>}
+        />
+        <p className="text-secondary-content text-lg mb-10">
           Whether it's optimizing a network protocol, training an AI model, or building a full-stack application, I'm always open to discussing new engineering challenges.
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-2 bg-primary text-background px-8 py-4 rounded-lg font-bold hover:bg-cyan-300 transition-colors w-full sm:w-auto justify-center">
+          <a href={`mailto:${personalInfo.email}`} className="flex items-center gap-2 bg-primary text-background px-8 py-4 rounded-lg font-bold shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 hover:brightness-110 transition-all w-full sm:w-auto justify-center">
             <Mail size={20} />
             Say Hello
           </a>
           <div className="flex gap-4 w-full sm:w-auto justify-center">
-            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="p-4 bg-surface border border-gray-800 rounded-lg text-gray-400 hover:text-[#0a66c2] hover:border-[#0a66c2]/50 transition-all">
+            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="p-4 bg-surface border border-border-color rounded-lg text-secondary-content hover:text-[#0a66c2] hover:border-[#0a66c2]/50 transition-all">
               <LinkedinIcon size={24} />
             </a>
-            <a href={personalInfo.github} target="_blank" rel="noreferrer" className="p-4 bg-surface border border-gray-800 rounded-lg text-gray-400 hover:text-white hover:border-gray-500 transition-all">
+            <a href={personalInfo.github} target="_blank" rel="noreferrer" className="p-4 bg-surface border border-border-color rounded-lg text-secondary-content hover:text-primary-content hover:border-gray-500 transition-all">
               <GithubIcon size={24} />
             </a>
           </div>

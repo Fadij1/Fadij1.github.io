@@ -3,26 +3,95 @@
 @tailwind utilities;
 
 @layer base {
+  /* Colors are "R G B" channels so Tailwind can apply opacity modifiers. */
   :root {
-    --color-background: #f9fafb;
-    --color-surface: #ffffff;
-    --color-text-primary: #111827;
-    --color-text-secondary: #4b5563;
-    --color-border: #e5e7eb;
+    color-scheme: light;
+    --color-background: 249 250 251; /* gray-50 */
+    --color-surface: 255 255 255;    /* white */
+    --color-muted: 243 244 246;      /* gray-100 */
+    --color-text-primary: 17 24 39;  /* gray-900 */
+    --color-text-body: 55 65 81;     /* gray-700 */
+    --color-text-secondary: 75 85 99; /* gray-600 */
+    --color-border: 229 231 235;     /* gray-200 */
+    --color-primary: 14 116 144;     /* cyan-700 */
+    --color-secondary: 37 99 235;    /* blue-600 */
+    --color-scrollbar: 209 213 219;  /* gray-300 */
+    --color-scrollbar-hover: 156 163 175; /* gray-400 */
   }
 
   .dark {
-    --color-background: #030712;
-    --color-surface: #111827;
-    --color-text-primary: #e5e7eb;
-    --color-text-secondary: #9ca3af;
-    --color-border: #1f2937;
+    color-scheme: dark;
+    --color-background: 3 7 18;      /* gray-950 */
+    --color-surface: 17 24 39;       /* gray-900 */
+    --color-muted: 17 24 39;         /* gray-900 */
+    --color-text-primary: 255 255 255;
+    --color-text-body: 209 213 219;  /* gray-300 */
+    --color-text-secondary: 156 163 175; /* gray-400 */
+    --color-border: 31 41 55;        /* gray-800 */
+    --color-primary: 34 211 238;     /* cyan-400 */
+    --color-secondary: 59 130 246;   /* blue-500 */
+    --color-scrollbar: 31 41 55;     /* gray-800 */
+    --color-scrollbar-hover: 55 65 81; /* gray-700 */
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-text-primary);
+    background-color: rgb(var(--color-background));
+    color: rgb(var(--color-text-primary));
     @apply antialiased font-sans overflow-x-hidden transition-colors duration-300;
+  }
+}
+
+@layer components {
+  /* Cursor-following glow + glowing border. Pair with trackSpotlight() on mousemove. */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before,
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .spotlight::before {
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(var(--color-primary) / 0.10), transparent 45%);
+  }
+  .spotlight::after {
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgb(var(--color-primary) / 0.7), transparent 45%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  /* Keyboard key chip */
+  .kbd {
+    @apply inline-flex items-center justify-center min-w-[1.5rem] px-1.5 py-0.5 rounded border border-border-color bg-muted font-mono text-[0.7rem] text-primary-content shadow-[inset_0_-1px_0_rgb(var(--color-border))];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-aurora,
+  .animate-aurora-slow,
+  .animate-gradient-x,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
@@ -31,12 +100,12 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: rgb(var(--color-background));
 }
 ::-webkit-scrollbar-thumb {
-  background: #1f2937;
+  background: rgb(var(--color-scrollbar));
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #374151;
+  background: rgb(var(--color-scrollbar-hover));
 }

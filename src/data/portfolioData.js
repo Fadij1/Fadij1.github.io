@@ -6,7 +6,7 @@ export const personalInfo = {
   phone: "+201211483304", 
   dateOfBirth: "2004-02-21", 
   nationality: "Egyptian",
-  location: "Cairo, Egypt", 
+  location: "Heliopolis, Cairo", 
   linkedin: "https://www.linkedin.com/in/fady-john-fayek-9439801a7", 
   github: "https://github.com/Fadij1", 
   resumeUrl: "/resume.pdf", 
@@ -38,11 +38,22 @@ export const projects = [
     title: "License Plate Detection & Recognition (YOLOv8)", 
     date: "04/2026",
     category: "Deep Learning",
-    hook: "Implemented a YOLOv8-based system for real-time license plate detection and recognition.",
+    hook: "Deep learning & computer vision: Egyptian license plate extraction and character recognition.",
     tech: ["Python", "YOLOv8", "OpenCV", "PyTorch", "EasyOCR"], 
-    description: "Implemented a YOLOv8-based system for real-time license plate detection and recognition, integrating OpenCV for image processing, PyTorch for model training, and EasyOCR for text extraction, achieving high accuracy in diverse lighting and angle conditions.", 
+    description: "Egyptian car license plate extraction by applying filters and object detection using computer vision, then recognising characters and objects using deep learning. Built with a YOLOv8 detector, OpenCV preprocessing, PyTorch training, and EasyOCR text extraction.", 
     architectureDetails: ["YOLOv8 Model Architecture", "OpenCV Image Preprocessing", "EasyOCR Text Extraction"],
     demoType: "dl-flow"
+  },
+  {
+    id: "distributed-load-balancer",
+    title: "Distributed Load Balancing System for AI Workloads",
+    date: "04/2026",
+    category: "Distributed Systems",
+    hook: "Distributed Computing course: load-balanced LLM inference and RAG.",
+    tech: ["LLM Inference", "RAG", "Load Balancing", "GPU Scheduling"],
+    description: "Developed a distributed computing system for Large Language Model (LLM) inference and RAG, implementing load balancing (Round Robin, Least Connections) and GPU task scheduling to optimize performance and resource utilization.",
+    architectureDetails: ["Round Robin / Least Connections", "GPU Task Scheduling", "LLM Inference & RAG"],
+    demoType: "architecture"
   },
   {
     id: "aegis",
@@ -147,37 +158,37 @@ export const projects = [
 
 export const experience = [
   {
-    role: "Salesforce developer Intern",
+    role: "Salesforce Developer Intern",
     company: "Emaar Misr - Cairo, Egypt",
-    period: "16/08/2026 - 24/9/2026",
-    details: "Architected and developed a custom property recommendation system for the sales department within the Salesforce ecosystem using Apex and Lightning Web Components (LWCs), implementing a GPA-based scoring engine to intelligently match clients to ideal properties based on features, budget, and location to optimize the CRM workflow."
+    period: "08/2026 - 09/2026",
+    details: "Developed a custom property recommendation engine using Salesforce Apex to optimize the sales team's workflow. By automating the matching process between client preferences and available real estate inventory, the system enabled sales agents to deliver highly personalized and data-driven property suggestions."
   },
   {
     role: "Software Development Intern", 
     company: "MCV (Manufacturing Commercial Vehicles) - Cairo, Egypt", 
-    period: "01/07/2025 - 31/7/2025", 
+    period: "07/2025 - 08/2025", 
     details: "Collaborated on full-stack development of \"LuIZ,\" a course registration web app using ASP.NET Core MVC with CSHTML/Bootstrap frontend, integrated a real-time Python/Flask AI chatbot with Google Gemini, implemented internal APIs, and delivered the project in an agile team environment." 
   },
   {
     role: "ACE Summer School Program", 
     company: "University Of East London - London, United Kingdom", 
-    period: "20/07/2024 - 30/07/2024", 
+    period: "07/2024", 
     details: "Gained hands-on experience with AWS and Azure for IoT and Smart City solutions, performed large-scale data processing with PySpark and Python visualizations, and collaborated internationally to design and present innovative urban analytics projects." 
   }
 ];
 
 export const certificatesAndVolunteering = [
+  "Big Data and Data Visualization (On Site) By University of East London",
   "IBM Data Science By Coursera",
-  "Introduction to Generative AI Learning Path By Coursera",
-  "Big Data and Data Visualization By University of East London",
   "Artificial Intelligence By National Telecommunication Institute",
+  "Introduction to Generative AI Learning Path By Coursera",
   "Embedded Systems Level 1 By Edges Academy",
   "ASU Career Center Volunteer By University of Ain Shams"
 ];
 
 export const skills = {
   Languages: ["C++", "C", "Java","Apex", "Python", "JavaScript", "MATLAB", "MS-SQL"], 
-  Web: ["React.js", "Node.js", "Express.js","Lightning Web Components(LWC)", "MongoDB","SOQL", "JWT Auth", "REST APIs"], 
+  Web: ["Next.js", "Laravel", "React.js", "Node.js", "Express.js","Lightning Web Components(LWC)", "MongoDB","SOQL", "JWT Auth", "REST APIs"], 
   Embedded: ["Embedded C", "ARM Cortex-M (Tiva C)", "UART", "I2C", "GPIO", "timers", "ISRs"], 
   Tools: ["Git/GitHub", "Jira", "Docker","Salesforce", "VS Code", "Postman", "MATLAB", "Simulink", "Xilinx Vivado", "QuestaSim", "PySpark"], 
   "Soft Skills": ["Agile Methodology", "Technical Leadership", "Cross-functional Collaboration", "Problem Solving"] 
