@@ -16,7 +16,7 @@ export const personalInfo = {
   location: "Heliopolis, Cairo", 
   linkedin: "https://www.linkedin.com/in/fady-john-fayek-9439801a7", 
   github: "https://github.com/Fadij1", 
-  resumeUrl: "/resume.pdf", 
+  resumeUrl: "/resume.pdf?v=2", // bump v each time resume.pdf changes, so browsers skip the cached copy 
   education: [
     {
       school: "Ain Shams University", 
