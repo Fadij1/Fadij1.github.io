@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import TerminalHint from './TerminalHint';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
   { name: 'About', href: '#about' },
@@ -20,27 +21,6 @@ export default function Navbar({ toggleTheme, isDark, onOpenTerminal, showHint, 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const themeButton = (
-    <button
-      onClick={toggleTheme}
-      className="p-2 rounded-[10px] border border-border-color text-secondary-content hover:text-primary-content hover:border-primary-content/40 transition-colors"
-      aria-label="Toggle Theme"
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={isDark ? 'sun' : 'moon'}
-          className="block"
-          initial={{ rotate: -90, opacity: 0 }}
-          animate={{ rotate: 0, opacity: 1 }}
-          exit={{ rotate: 90, opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          {isDark ? <Sun size={17} strokeWidth={1.5} /> : <Moon size={17} strokeWidth={1.5} />}
-        </motion.span>
-      </AnimatePresence>
-    </button>
-  );
 
   return (
     <nav
@@ -72,27 +52,23 @@ export default function Navbar({ toggleTheme, isDark, onOpenTerminal, showHint, 
           <TerminalHint show={showHint} onOpen={onOpenTerminal} onDismiss={onDismissHint} />
         </div>
 
-        <div className="hidden md:flex items-center gap-9">
+        <div className="flex items-center gap-5 md:gap-9">
           {NAV_LINKS.map((link) => (
-            <a key={link.name} href={link.href} className="link-underline text-sm text-secondary-content hover:text-primary-content transition-colors pb-0.5">
+            <a key={link.name} href={link.href} className="hidden md:inline link-underline text-sm text-secondary-content hover:text-primary-content transition-colors pb-0.5">
               {link.name}
             </a>
           ))}
-          {themeButton}
+          <ThemeToggle isDark={isDark} onToggle={toggleTheme} className="h-12 -my-2" />
           <a
             href={personalInfo.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-semibold rounded-full bg-primary text-on-primary px-4 py-1.5 hover:brightness-110 transition"
+            className="hidden md:inline-flex items-center gap-1 text-sm font-semibold rounded-full bg-primary text-on-primary px-4 py-1.5 hover:brightness-110 transition"
           >
             Résumé <ArrowUpRight size={14} />
           </a>
-        </div>
-
-        <div className="md:hidden flex items-center gap-5">
-          {themeButton}
           <button
-            className="text-primary-content p-1"
+            className="md:hidden text-primary-content p-1"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle mobile menu"
           >

@@ -17,9 +17,14 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 const HINT_DELAY_MS = 2500;
 const HINT_DURATION_MS = 15000;
 
+// Set the theme class before the first paint. After that ThemeToggle flips it, in
+// time with its animation.
+const startsDark = localStorage.getItem('theme') !== 'light';
+document.documentElement.classList.toggle('dark', startsDark);
+
 function App() {
   const [loading, setLoading] = useState(true);
-  const [isDark, setIsDark] = useState(() => localStorage.getItem('theme') !== 'light');
+  const [isDark, setIsDark] = useState(startsDark);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   // Whether the terminal was opened this visit (only hides the pulsing dot on the logo)
   const [terminalDiscovered, setTerminalDiscovered] = useState(
@@ -27,13 +32,7 @@ function App() {
   );
   const [hintVisible, setHintVisible] = useState(false);
 
-  // Apply theme class to the HTML document body
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 

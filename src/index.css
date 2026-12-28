@@ -77,6 +77,17 @@
     @apply font-mono text-[11px] uppercase tracking-[0.2em] text-secondary-content;
   }
 
+  /* Day/night switch in the navbar (see ThemeToggle.jsx) */
+  .theme-toggle {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-toggle:focus-visible {
+    border-radius: 24px;
+  }
+  .theme-toggle-label {
+    font: 500 134px 'Avenir Next', Avenir, 'Nunito Sans', Inter, sans-serif;
+  }
+
   /* Keyboard key chip */
   .kbd {
     @apply inline-flex items-center justify-center min-w-[1.4rem] px-1.5 py-px rounded border border-border-color bg-muted font-mono text-[0.7rem] text-primary-content;
