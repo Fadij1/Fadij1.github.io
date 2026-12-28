@@ -72,15 +72,23 @@ function App() {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
-  // On every page load, point people at the terminal easter egg shortly after the intro
+  // On every page load, point people at the terminal easter egg shortly after the intro.
+  // Scrolling closes it, or keeps it from opening, so it never covers what they came to read.
   useEffect(() => {
     if (introPlaying) return;
     const show = setTimeout(() => setHintVisible(true), HINT_DELAY_MS);
     const hide = setTimeout(() => setHintVisible(false), HINT_DELAY_MS + HINT_DURATION_MS);
-    return () => {
+    const cancel = () => {
       clearTimeout(show);
       clearTimeout(hide);
+      window.removeEventListener('scroll', close);
     };
+    const close = () => {
+      cancel();
+      setHintVisible(false);
+    };
+    window.addEventListener('scroll', close, { passive: true });
+    return cancel;
   }, [introPlaying]);
 
   // Keyboard shortcut: ` or Ctrl/Cmd+K opens the terminal
