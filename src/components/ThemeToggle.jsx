@@ -7,7 +7,7 @@ import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion,
  * Everything is driven by one number, `p`: 0 = light, 1 = dark. Turning dark mode off
  * plays the same timeline backwards. Coordinates are in viewBox units.
  */
-const DURATION_S = 2.9;
+const DURATION_S = 2.35;
 // Where on the timeline the page itself changes theme (as the sun dims / re-emerges)
 const PAGE_FLIP_AT = 0.16;
 
