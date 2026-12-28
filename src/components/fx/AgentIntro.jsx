@@ -1,14 +1,14 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { personalInfo } from '../../data/portfolioData';
 
-// Page-load intro. The name appears, one cursor draws a line under it, clicks, and splits
-// into named agents. They build the whole page: each drags a selection frame over one part
-// after another, the part appears inside the frame, and the page scrolls along with them.
-// At the bottom everyone leaves except the last agent, who clicks the back-to-top button.
+// Agent cursors that build the page as it is explored. On load the name appears, one
+// cursor draws a line under it, clicks, and splits into named agents who build the first
+// screen: each drags a selection frame over a part, which appears inside the frame. Then
+// they leave, and come back to build every other part the first time it is scrolled to.
 //
-// Parts are marked in the page, and built in the order they appear in it:
+// Parts are marked in the page:
 //   data-build="opening"      on the first screen; there is one agent for each of these
-//   data-build                everything further down, shared out between the agents
+//   data-build                built when it is first seen
 //   data-build-fit="content"  the frame ignores the element's own side padding
 // The name lands on the [data-intro-name] element.
 
@@ -18,15 +18,14 @@ const UNDERLINE_FOR = 0.45;
 const CLICK = 0.8; // it clicks and splits
 const STAGGER = 0.09; // delay between one agent and the next
 const TRAVEL = 0.55; // flying out to the first frame
-const DRAG = 0.6; // dragging a frame open (tall parts take a little longer)
+const RETURN = 0.4; // flying to a part that was just scrolled to
+const DRAG = 0.6; // dragging a frame open
 const HOLD = 0.12; // a finished frame stays this long, then dissolves
 const DISSOLVE = 0.3;
-const MIN_TRAVEL = 0.35; // least time to fly from one part to the next
-const LEAVE = 0.45; // the others fly off at the end
-const TO_ARROW = 0.6; // the last agent flies to the back-to-top button
-const VANISH = 0.45; // and disappears after clicking it
+const LINGER = 0.3; // an agent with nothing to do waits this long, then leaves
+const LEAVE = 0.45;
 
-const SCROLL_SPEED = 1500; // px per second, sets the pace of the tour
+const FAST_SCROLL = 3000; // px per second; parts flying past faster than this stay unseen
 const FRAME_PAD = 10;
 const LINE_WIDTH = 160;
 const DOT_GAP = 34;
@@ -41,66 +40,9 @@ const mix = (a, b, p) => a + (b - a) * p;
 const easeOut = (p) => 1 - (1 - p) ** 4;
 const easeIn = (p) => p ** 3;
 const easeInOut = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
-const scrollToY = (top, behavior) => window.scrollTo({ top, behavior });
 
 // Where the line under the name ends, which is where the lone cursor clicks
 const originOf = ({ width, height }) => ({ x: width / 2 + LINE_WIDTH / 2, y: height / 2 + 30 });
-
-// ---- Planning: who builds what and when, and where the page is scrolled to ----
-
-function planJobs(elements, viewHeight) {
-  const crew = elements.filter((el) => el.dataset.build === 'opening').length;
-  const jobs = [];
-  elements.forEach((el, k) => {
-    const rect = el.getBoundingClientRect();
-    const middle = rect.top + window.scrollY + rect.height / 2;
-    const job = { el, agent: k % crew, middle, height: rect.height, drag: DRAG };
-    if (k < crew) {
-      job.start = CLICK + k * STAGGER + TRAVEL;
-      job.middle = viewHeight / 2;
-    } else {
-      const before = jobs[k - 1];
-      const own = jobs[k - crew]; // what this agent was doing until now
-      const tall = clamp(rect.height / viewHeight, 0, 1.4);
-      job.drag = DRAG * (1 + tall * 0.6);
-      const pace = clamp((middle - before.middle) / SCROLL_SPEED, 0.2, 0.9);
-      job.start = Math.max(before.start + pace, own.end + HOLD + MIN_TRAVEL);
-    }
-    job.end = job.start + job.drag;
-    jobs.push(job);
-  });
-  return { crew, jobs };
-}
-
-// Scroll positions over time: each part is centered while it is being built, and parts
-// too tall for that are followed from top to bottom
-function planScroll({ crew, jobs }, viewHeight) {
-  const max = document.documentElement.scrollHeight - viewHeight;
-  const stops = [{ t: jobs[crew - 1].end, y: 0 }];
-  const add = (t, y) => {
-    const last = stops[stops.length - 1];
-    stops.push({ t: Math.max(t, last.t + 0.05), y: clamp(y, last.y, Math.max(last.y, max)) });
-  };
-  for (const { start, end, middle, height } of jobs.slice(crew)) {
-    if (height > viewHeight * 0.7) {
-      add(start, middle - height / 2 - viewHeight * 0.25);
-      add(end, middle + height / 2 - viewHeight * 0.8);
-    } else {
-      add((start + end) / 2, middle - viewHeight / 2);
-    }
-  }
-  add(jobs[jobs.length - 1].end, max);
-  return stops;
-}
-
-function scrollAt(stops, t) {
-  const next = stops.findIndex((stop) => stop.t > t);
-  if (next === 0) return stops[0].y;
-  if (next === -1) return stops[stops.length - 1].y;
-  const a = stops[next - 1];
-  const b = stops[next];
-  return mix(a.y, b.y, (t - a.t) / (b.t - a.t));
-}
 
 // ---- Geometry, in viewport pixels. Read live, so it holds for fixed and sticky parts ----
 
@@ -120,7 +62,7 @@ function frameOf(el, { width }) {
 
 // The corner being dragged
 function dragCorner(job, frame, t) {
-  const p = progress(t, job.start, job.drag);
+  const p = progress(t, job.start, DRAG);
   return {
     x: mix(frame.left, frame.right, easeInOut(p)),
     y: mix(frame.top, frame.bottom, easeInOut(p ** 1.15)), // slightly off-axis, like a hand
@@ -138,22 +80,11 @@ function fly(from, to, p, bend) {
   };
 }
 
-function cursorAt(agent, t, size, frames) {
-  const { jobs, i } = agent;
-  const bend = i % 2 ? 0.22 : -0.22;
-  const next = jobs.findIndex((job) => t < job.end);
-  const job = jobs[next === -1 ? jobs.length - 1 : next];
-  const frame = frames.get(job);
-  if (next === -1 || t >= job.start) return dragCorner(job, frame, t);
-
-  const target = { x: frame.left, y: frame.top };
-  if (next === 0) {
-    return fly(originOf(size), target, easeOut(progress(t, CLICK + i * STAGGER, TRAVEL)), bend);
-  }
-  const done = jobs[next - 1];
-  const from = dragCorner(done, frames.get(done), t);
-  const departs = done.end + HOLD;
-  return fly(from, target, easeInOut(progress(t, departs, job.start - departs)), bend);
+// Whether enough of an unbuilt part is on screen to start building it
+function isInView(el, { height }) {
+  const rect = el.getBoundingClientRect();
+  const enough = Math.min(height * 0.12, rect.height * 0.5);
+  return rect.height > 0 && rect.top < height - enough && rect.bottom > enough;
 }
 
 // ---- Drawing ----
@@ -225,8 +156,8 @@ function drawFrame(ctx, job, frame, t, color, background) {
   ctx.globalAlpha = 1;
 }
 
-function drawAgent(ctx, agent, { x, y, press, alpha, tagAlpha }, t, size, colors) {
-  const { label, color, trail } = agent;
+function drawAgent(ctx, agent, t, size, colors) {
+  const { x, y, press, alpha, tagAlpha, label, color, trail } = agent;
 
   // Afterimages: where the cursor was during the last moments
   trail.push({ x, y, t });
@@ -292,19 +223,20 @@ function placeName(name, t, { width, height }) {
   name.el.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
 }
 
-export default function AgentIntro({ onDone }) {
+export default function AgentIntro({ onOpened }) {
   const canvasRef = useRef(null);
   const nameRef = useRef(null);
 
   // Hide the parts the agents will build before the browser paints them. The class turns
-  // off the sections' own scroll-in animations meanwhile (see index.css).
+  // off the sections' own scroll-in animations (see index.css).
   useLayoutEffect(() => {
     const root = document.documentElement;
     const parts = [...document.querySelectorAll('[data-build]')];
-    root.classList.add('agents-building');
+    root.classList.add('built-by-agents');
     parts.forEach((el) => (el.style.clipPath = 'inset(0 100% 100% 0)'));
+    window.scrollTo({ top: 0, behavior: 'instant' });
     return () => {
-      root.classList.remove('agents-building');
+      root.classList.remove('built-by-agents');
       parts.forEach((el) => (el.style.clipPath = ''));
     };
   }, []);
@@ -317,28 +249,29 @@ export default function AgentIntro({ onDone }) {
 
     const css = getComputedStyle(document.documentElement);
     const color = (name) => `rgb(${css.getPropertyValue(name)})`;
-    const colors = {
-      background: color('--color-background'),
-      text: color('--color-text-primary'),
-      accent: color('--color-primary'),
-      onTag: color('--color-on-primary'),
+    // Read again before each round of work, since the theme can change in between
+    let colors = {};
+    const readColors = () => {
+      colors = {
+        background: color('--color-background'),
+        text: color('--color-text-primary'),
+        accent: color('--color-primary'),
+        onTag: color('--color-on-primary'),
+      };
+      agents.forEach((agent) => (agent.color = color(`--agent-${agent.i + 1}`)));
     };
 
     const heroName = document.querySelector('[data-intro-name]');
-    const findArrow = () => document.querySelector('[data-back-to-top]');
-    let plan = null;
-    let stops = [];
     let agents = [];
+    let unseen = []; // parts nobody has scrolled to yet
+    let jobs = []; // parts being built, until their frame has dissolved
     let name = null;
-    let finale = 0; // when the last part is done
-    let arrowClick = 0;
-    let clicked = false;
+    let openingEnd = Infinity;
+    let opened = false;
     let raf = 0;
     let last = 0;
-    let t = 0;
-    let scrollY = 0;
-    let expectedY = null;
-    let pageHeight = 0;
+    let t = 0; // only runs while there is something to draw
+    let lastScrollY = 0;
     let stalled = 0;
     let cancelled = false;
 
@@ -350,24 +283,23 @@ export default function AgentIntro({ onDone }) {
       canvas.height = size.height * dpr;
     };
 
+    const assign = (agent, el, from, departs, travel) => {
+      const start = departs + travel;
+      agent.job = { el, agent, from, departs, start, end: start + DRAG };
+      jobs.push(agent.job);
+    };
+
     const prepare = () => {
       fitCanvas();
-      scrollToY(0, 'instant');
-      const parts = [...document.querySelectorAll('[data-build]')].filter(
-        (el) => el.getClientRects().length > 0 // some parts are hidden on phones
+      const parts = [...document.querySelectorAll('[data-build]')];
+      const opening = parts.filter(
+        (el) => el.dataset.build === 'opening' && el.getClientRects().length > 0 // some are hidden on phones
       );
-      plan = planJobs(parts, size.height);
-      stops = planScroll(plan, size.height);
-      agents = Array.from({ length: plan.crew }, (_, i) => ({
-        i,
-        label: `Agent ${i + 1}`,
-        color: color(`--agent-${i + 1}`),
-        jobs: plan.jobs.filter((job) => job.agent === i),
-        trail: [],
-      }));
-      pageHeight = document.documentElement.scrollHeight;
-      finale = plan.jobs[plan.jobs.length - 1].end + HOLD;
-      arrowClick = finale + 0.2 + TO_ARROW + 0.12;
+      unseen = parts.filter((el) => el.dataset.build !== 'opening');
+      agents = opening.map((el, i) => ({ i, label: `Agent ${i + 1}`, x: 0, y: 0, alpha: 0, tagAlpha: 0, press: 0, trail: [] }));
+      readColors();
+      agents.forEach((agent, i) => assign(agent, opening[i], originOf(size), CLICK + i * STAGGER, TRAVEL));
+      openingEnd = jobs[jobs.length - 1].end;
 
       const { fontSize, letterSpacing } = getComputedStyle(heroName);
       Object.assign(nameRef.current.style, { fontSize, letterSpacing });
@@ -375,115 +307,89 @@ export default function AgentIntro({ onDone }) {
         el: nameRef.current,
         target: heroName,
         fontSize: parseFloat(fontSize),
-        job: plan.jobs.find(({ el }) => el.contains(heroName)),
+        job: jobs.find(({ el }) => el.contains(heroName)),
       };
 
-      // Pictures further down would otherwise start loading only as the tour reaches them
+      // A hidden picture counts as out of view, so it would only start loading once built
       document.querySelectorAll('main img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
     };
 
-    // Same schedule, new positions
-    const remeasure = () => {
-      const y = window.scrollY;
-      for (const job of plan.jobs.slice(plan.crew)) {
-        const rect = job.el.getBoundingClientRect();
-        job.middle = rect.top + y + rect.height / 2;
-        job.height = rect.height;
+    // Hand parts that just came into view to agents: whoever is still around, else whoever
+    // has been away the longest. With everyone busy, the part waits for the next free one.
+    const buildVisible = () => {
+      const visible = unseen.filter((el) => isInView(el, size));
+      let delay = 0;
+      for (const el of visible) {
+        const free = agents.filter((agent) => !agent.job);
+        if (free.length === 0) break;
+        const agent = free.find(({ alpha }) => alpha > 0.5) ?? free.reduce((a, b) => (b.freeSince < a.freeSince ? b : a));
+        const offstage = { x: size.width + 30, y: size.height * (0.35 + 0.13 * agent.i) };
+        if (agent.alpha === 0) agent.trail = [];
+        assign(agent, el, agent.alpha > 0 ? { x: agent.x, y: agent.y } : offstage, t + delay, RETURN);
+        unseen = unseen.filter((other) => other !== el);
+        delay += STAGGER;
       }
-      stops = planScroll(plan, size.height);
-      expectedY = null;
-      pageHeight = document.documentElement.scrollHeight;
-    };
-    const onResize = () => {
-      fitCanvas();
-      remeasure();
+      return visible.length > 0;
     };
 
-    const scrollPage = (dt) => {
-      if (clicked) return;
-      const target = scrollAt(stops, t + 0.12);
-      scrollY = Math.abs(target - scrollY) < 0.5 ? target : mix(scrollY, target, 1 - Math.exp(-dt * 8));
-      scrollToY(scrollY, 'instant');
-      expectedY = window.scrollY;
-    };
-
-    // Where an agent is, including its exit
-    const poseOf = (agent, frames) => {
-      const { i, jobs } = agent;
-      let { x, y } = cursorAt(agent, t, size, frames);
-      // Between parts, keep up with the page instead of scrolling away with it. Each agent
-      // has its own lane to wait in, so they don't pile up at the edge of the screen.
-      const next = jobs.find((job) => t < job.end);
-      const done = jobs.findLast((job) => t >= job.end);
-      const waiting = done
-        ? Math.min(progress(t, done.end, 0.3), next ? 1 - progress(t, next.start - 0.15, 0.15) : 1)
-        : 0;
-      x = clamp(x, 6, size.width - 12);
-      y = clamp(y, mix(8, 90 + i * 40, waiting), size.height - mix(24, 60 + i * 40, waiting));
-      const nearest = jobs.find((job) => Math.abs(t - job.start) < 0.12);
-      let press = nearest ? Math.sin(Math.PI * progress(t, nearest.start - 0.08, 0.2)) : 0;
-      let alpha = 1;
-
-      const isLast = plan.jobs[plan.jobs.length - 1].agent === i;
-      if (t > finale && !isLast) {
-        const p = progress(t, finale, LEAVE);
-        const angle = Math.atan2(y - size.height / 2, x - size.width / 2);
-        const reach = Math.max(size.width, size.height) * 0.6 * easeIn(p);
-        x += Math.cos(angle) * reach;
-        y += Math.sin(angle) * reach;
-        alpha = 1 - progress(t, finale + 0.1, LEAVE - 0.1);
-      } else if (t > finale) {
-        const arrow = findArrow();
-        if (arrow) agent.arrow = { x: arrow.offsetLeft + arrow.offsetWidth / 2, y: arrow.offsetTop + arrow.offsetHeight / 2 };
-        if (agent.arrow) ({ x, y } = fly({ x, y }, agent.arrow, easeInOut(progress(t, finale + 0.2, TO_ARROW)), 0.35));
-        press = Math.sin(Math.PI * progress(t, arrowClick - 0.1, 0.24));
-        alpha = 1 - progress(t, arrowClick + 0.2, VANISH - 0.2);
+    const updateAgent = (agent, frames, dt) => {
+      const { i, job } = agent;
+      const bend = i % 2 ? 0.22 : -0.22;
+      agent.press = 0;
+      if (job) {
+        const frame = frames.get(job);
+        const corner = { x: frame.left, y: frame.top };
+        const p = easeOut(progress(t, job.departs, job.start - job.departs));
+        Object.assign(agent, t < job.start ? fly(job.from, corner, p, bend) : dragCorner(job, frame, t));
+        agent.press = Math.sin(Math.PI * progress(t, job.start - 0.08, 0.2));
+        if (t >= job.departs) {
+          agent.alpha = Math.min(1, agent.alpha + dt * 12);
+          agent.tagAlpha = Math.min(1, agent.tagAlpha + dt * 6);
+        }
+        if (t >= job.end) Object.assign(agent, { job: null, done: job.el, freeSince: t });
+        return;
       }
-      const tagAlpha = easeOut(progress(t, CLICK + i * STAGGER + 0.05, 0.25));
-      return { x, y, press, alpha, tagAlpha };
-    };
+      if (agent.alpha === 0) return;
 
-    const pressArrow = () => {
-      const arrow = findArrow();
-      if (arrow && t > finale + 0.2 + TO_ARROW * 0.8) arrow.dataset.agentHover = '';
-      if (clicked || t < arrowClick) return;
-      clicked = true;
-      if (arrow) arrow.click();
-      else scrollToY(0, 'smooth');
+      // Done: wait at the finished part, then fly off, clear of the text
+      const { right: x, bottom: y } = frameOf(agent.done, size);
+      const leave = progress(t, agent.freeSince + LINGER, LEAVE);
+      const nearEdge = x > size.width * 0.6 || y > size.height * 0.75;
+      const angle = nearEdge ? Math.atan2(y - size.height / 2, x - size.width / 2) : -Math.PI / 3;
+      const reach = Math.max(size.width, size.height) * 0.6 * easeIn(leave);
+      agent.x = x + Math.cos(angle) * reach;
+      agent.y = y + Math.sin(angle) * reach;
+      agent.alpha = 1 - progress(leave, 0.2, 0.8);
+      if (agent.alpha === 0) agent.tagAlpha = 0;
     };
 
     const tick = (now) => {
-      // Capped steps: a busy page load slows the intro down instead of skipping it
+      // Capped steps: a busy page load slows things down instead of skipping them
       const step = last ? now - last : 0;
       const dt = Math.min(step / 1000, 0.05);
       t += dt;
       last = now;
       // A single long gap is just a tab in the background, but if they add up the browser
-      // can't keep up, so show the page instead
+      // can't keep up, so show the whole page instead
       if (step > 250) stalled += Math.min(step, 1000);
       if (stalled >= MAX_STALLED_MS) {
-        stop({ toTop: true });
-        return;
-      }
-      // A late font or picture can change the layout, which also shifts the scroll position
-      if (document.documentElement.scrollHeight !== pageHeight) remeasure();
-      // Someone moved the page (dragging the scrollbar, say): it's theirs now
-      const movedAway = !clicked && expectedY !== null && Math.abs(window.scrollY - expectedY) > 2;
-      if (t >= arrowClick + VANISH || movedAway) {
-        stop();
+        finish();
         return;
       }
 
-      scrollPage(dt);
-      const frames = new Map(plan.jobs.map((job) => [job, frameOf(job.el, size)]));
+      const speed = dt ? Math.abs(window.scrollY - lastScrollY) / dt : 0;
+      lastScrollY = window.scrollY;
+      let waiting = true;
+      if (t >= CLICK && speed < FAST_SCROLL) waiting = buildVisible();
 
+      const frames = new Map(jobs.map((job) => [job, frameOf(job.el, size)]));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size.width, size.height);
       drawShockwave(ctx, t, size, colors.accent);
-      placeName(name, t, size);
+      if (!opened) placeName(name, t, size);
 
-      for (const job of plan.jobs) {
-        if (t < job.start) break;
+      for (const job of jobs) {
+        if (t < job.start) continue;
         const frame = frames.get(job);
         const { rect } = frame;
         if (t >= job.end) {
@@ -494,30 +400,66 @@ export default function AgentIntro({ onDone }) {
           const left = Math.min(0, frame.left - rect.left);
           job.el.style.clipPath = `inset(${top}px ${rect.right - x}px ${rect.bottom - y}px ${left}px)`;
         }
-        drawFrame(ctx, job, frame, t, agents[job.agent].color, colors.background);
+        drawFrame(ctx, job, frame, t, job.agent.color, colors.background);
       }
       for (const agent of agents) {
-        if (t < CLICK + agent.i * STAGGER) continue;
-        drawAgent(ctx, agent, poseOf(agent, frames), t, size, colors);
+        updateAgent(agent, frames, dt);
+        if (agent.alpha > 0) drawAgent(ctx, agent, t, size, colors);
       }
       drawOrigin(ctx, t, size, colors);
-      pressArrow();
+      jobs = jobs.filter((job) => t < job.end + HOLD + DISSOLVE);
 
+      if (!opened && t >= openingEnd) {
+        opened = true;
+        onOpened();
+      }
+
+      // Rest until the next scroll once there is nothing left to draw
+      const busy = !opened || waiting || jobs.length > 0 || agents.some(({ alpha }) => alpha > 0);
+      if (busy) raf = requestAnimationFrame(tick);
+      else if (unseen.length > 0) raf = 0;
+      else finish();
+    };
+
+    const wake = () => {
+      if (raf || !agents.length) return;
+      last = 0;
+      stalled = 0;
+      lastScrollY = window.scrollY;
+      readColors();
       raf = requestAnimationFrame(tick);
     };
+    const onResize = () => {
+      fitCanvas();
+      wake();
+    };
+    // Don't hold anyone up: a click or key press completes the first screen right away
+    const skipOpening = () => {
+      if (!opened && agents.length) t = Math.max(t, openingEnd);
+    };
+    // Opening or closing something can bring new parts into view without scrolling
+    const layoutObserver = new ResizeObserver(wake);
 
-    const stop = ({ toTop = false } = {}) => {
-      onDone();
-      if (toTop) scrollToY(0, 'smooth');
+    const stopListening = () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      layoutObserver.disconnect();
+      window.removeEventListener('scroll', wake);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('click', skipOpening);
+      window.removeEventListener('keydown', skipOpening);
+      window.removeEventListener('beforeprint', finish);
     };
 
-    // Never hold anyone up. Scrolling or typing stops the intro right where it is; a click
-    // on the page (or Escape) also goes back to the top.
-    const onScrollIntent = () => stop();
-    const onKeyDown = (e) => stop({ toTop: e.key === 'Escape' });
-    const onClick = (e) => {
-      if (e.isTrusted) stop({ toTop: !e.target.closest('a, button') });
-    };
+    // Everything is built, or has to be shown at once (when printing, say)
+    function finish() {
+      stopListening();
+      document.querySelectorAll('[data-build]').forEach((el) => (el.style.clipPath = ''));
+      heroName.style.visibility = '';
+      nameRef.current.style.display = 'none';
+      canvas.style.display = 'none';
+      if (!opened) onOpened();
+    }
 
     // Web fonts change the text's size, so give them a moment before measuring
     const fontWait = new Promise((resolve) => setTimeout(resolve, FONT_WAIT_MS));
@@ -525,26 +467,20 @@ export default function AgentIntro({ onDone }) {
     Promise.race([fontsLoaded, fontWait]).then(() => {
       if (cancelled) return;
       prepare();
-      window.addEventListener('resize', onResize);
       raf = requestAnimationFrame(tick);
     });
-    window.addEventListener('wheel', onScrollIntent, { passive: true });
-    window.addEventListener('touchmove', onScrollIntent, { passive: true });
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('click', onClick);
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('click', skipOpening);
+    window.addEventListener('keydown', skipOpening);
+    window.addEventListener('beforeprint', finish);
+    layoutObserver.observe(document.body);
 
     return () => {
-      cancelled = true;
-      cancelAnimationFrame(raf);
+      stopListening();
       heroName.style.visibility = '';
-      delete findArrow()?.dataset.agentHover;
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('wheel', onScrollIntent);
-      window.removeEventListener('touchmove', onScrollIntent);
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('click', onClick);
     };
-  }, [onDone]);
+  }, [onOpened]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none">

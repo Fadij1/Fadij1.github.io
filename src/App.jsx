@@ -22,7 +22,7 @@ const HINT_DURATION_MS = 15000;
 const startsDark = localStorage.getItem('theme') !== 'light';
 document.documentElement.classList.toggle('dark', startsDark);
 
-// The intro plays when the site is opened or refreshed. It stays out of the way when
+// The agent cursors play when the site is opened or refreshed. They stay out of the way when
 // coming back from the lab, following a link to a section, or preferring less motion.
 function shouldPlayIntro() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -34,7 +34,7 @@ function shouldPlayIntro() {
 
 const playIntro = shouldPlayIntro();
 if (playIntro) {
-  // The intro builds the top of the page, so a refresh starts there
+  // The agents start building at the top of the page, so a refresh starts there
   history.scrollRestoration = 'manual';
   if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
 }
@@ -99,7 +99,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {introPlaying && <AgentIntro onDone={finishIntro} />}
+      {playIntro && <AgentIntro onOpened={finishIntro} />}
 
       <div className="min-h-screen transition-colors duration-300 bg-background text-primary-content">
         <ScrollProgress />

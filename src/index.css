@@ -105,8 +105,8 @@
   }
 }
 
-/* While the page-load intro builds the page, sections don't also fade in on scroll */
-.agents-building section:not(#top) [style*='opacity'] {
+/* When the agent cursors build the sections, they don't also fade in on scroll */
+.built-by-agents section:not(#top) [style*='opacity'] {
   opacity: 1 !important;
   transform: none !important;
 }
