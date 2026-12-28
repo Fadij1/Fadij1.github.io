@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import TerminalHint from './TerminalHint';
 import ThemeToggle from './ThemeToggle';
@@ -52,21 +52,30 @@ export default function Navbar({ toggleTheme, isDark, onOpenTerminal, showHint, 
           <TerminalHint show={showHint} onOpen={onOpenTerminal} onDismiss={onDismissHint} />
         </div>
 
-        <div className="flex items-center gap-5 md:gap-9">
+        <div className="flex items-center gap-2.5 md:gap-9">
           {NAV_LINKS.map((link) => (
             <a key={link.name} href={link.href} className="hidden md:inline link-underline text-sm text-secondary-content hover:text-primary-content transition-colors pb-0.5">
               {link.name}
             </a>
           ))}
           <ThemeToggle isDark={isDark} onToggle={toggleTheme} className="h-12 -my-2" />
-          <a
-            href={personalInfo.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden md:inline-flex items-center gap-1 text-sm font-semibold rounded-full bg-primary text-on-primary px-4 py-1.5 hover:brightness-110 transition"
-          >
-            Résumé <ArrowUpRight size={14} />
-          </a>
+          <div className="flex items-center gap-2.5">
+            <a
+              href="/lab/"
+              title="All projects, in an interactive book"
+              className="group inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold rounded-full border border-primary/60 text-primary px-3 md:px-4 py-1.5 hover:bg-primary hover:text-on-primary transition"
+            >
+              <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /> to lab
+            </a>
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden md:inline-flex items-center gap-1 text-sm font-semibold rounded-full bg-primary text-on-primary px-4 py-1.5 hover:brightness-110 transition"
+            >
+              Résumé <ArrowUpRight size={14} />
+            </a>
+          </div>
           <button
             className="md:hidden text-primary-content p-1"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
