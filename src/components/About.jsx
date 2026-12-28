@@ -42,6 +42,7 @@ export default function About() {
           <motion.p
             {...reveal}
             transition={{ duration: 0.8 }}
+            data-build
             className="font-serif text-3xl md:text-4xl leading-[1.2] text-primary-content"
           >
             I like systems you can reason about end to end — the interrupt that fires, the packet that drops,
@@ -49,7 +50,7 @@ export default function About() {
           </motion.p>
 
           {/* What I do */}
-          <div>
+          <div data-build>
             <p className="eyebrow mb-6">What I do</p>
             <ul className="border-t border-border-color">
               {FOCUS.map((f, i) => (
@@ -68,7 +69,7 @@ export default function About() {
           </div>
 
           {/* Quick facts */}
-          <motion.dl {...reveal} transition={{ duration: 0.7 }} className="grid sm:grid-cols-3 gap-10">
+          <motion.dl {...reveal} transition={{ duration: 0.7 }} data-build className="grid sm:grid-cols-3 gap-10">
             <div>
               <dt className="eyebrow mb-3">Education</dt>
               <dd className="text-primary-content">{university.degree}</dd>
@@ -92,7 +93,7 @@ export default function About() {
           </motion.dl>
 
           {/* Certificates, folded away */}
-          <div className="border-t border-border-color">
+          <div data-build className="border-t border-border-color">
             <button
               onClick={() => setShowCerts((v) => !v)}
               aria-expanded={showCerts}

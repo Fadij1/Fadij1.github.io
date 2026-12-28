@@ -19,6 +19,7 @@ export default function Experience() {
             return (
               <motion.li
                 key={exp.role + exp.period}
+                data-build
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}

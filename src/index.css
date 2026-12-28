@@ -18,6 +18,12 @@
     --color-secondary: 58 84 140;       /* muted navy-blue */
     --color-scrollbar: 221 216 204;
     --color-scrollbar-hover: 190 183 168;
+    /* Cursors in the page-load intro */
+    --agent-1: 154 116 50;
+    --agent-2: 58 100 176;
+    --agent-3: 186 84 58;
+    --agent-4: 52 122 86;
+    --agent-5: 118 84 172;
   }
 
   .dark {
@@ -34,6 +40,11 @@
     --color-secondary: 122 150 205;
     --color-scrollbar: 30 42 64;
     --color-scrollbar-hover: 46 62 92;
+    --agent-1: 212 176 106;
+    --agent-2: 122 160 226;
+    --agent-3: 226 128 102;
+    --agent-4: 122 186 148;
+    --agent-5: 176 148 224;
   }
 
   body {
@@ -92,6 +103,12 @@
   .kbd {
     @apply inline-flex items-center justify-center min-w-[1.4rem] px-1.5 py-px rounded border border-border-color bg-muted font-mono text-[0.7rem] text-primary-content;
   }
+}
+
+/* While the page-load intro builds the page, sections don't also fade in on scroll */
+.agents-building section:not(#top) [style*='opacity'] {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

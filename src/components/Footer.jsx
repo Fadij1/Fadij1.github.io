@@ -3,7 +3,7 @@ import { personalInfo } from '../data/portfolioData';
 export default function Footer({ onOpenTerminal }) {
   return (
     <footer className="border-t border-border-color py-10">
-      <div className="container mx-auto px-6 max-w-6xl flex flex-col md:flex-row gap-4 md:items-center justify-between text-sm text-secondary-content">
+      <div data-build data-build-fit="content" className="container mx-auto px-6 max-w-6xl flex flex-col md:flex-row gap-4 md:items-center justify-between text-sm text-secondary-content">
         <p>
           &copy; {new Date().getFullYear()} {personalInfo.name}
         </p>

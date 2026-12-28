@@ -28,7 +28,7 @@ export default function Navbar({ toggleTheme, isDark, onOpenTerminal, showHint, 
         isScrolled ? 'bg-background/80 backdrop-blur-md border-b border-border-color py-4' : 'bg-transparent py-7'
       }`}
     >
-      <div className="container mx-auto px-6 max-w-6xl flex justify-between items-center">
+      <div data-build="opening" data-build-fit="content" className="container mx-auto px-6 max-w-6xl flex justify-between items-center">
         <div className="relative">
           <button
             onClick={onOpenTerminal}

@@ -14,39 +14,31 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export default function Hero() {
+// data-build marks the parts the page-load intro builds (see fx/AgentIntro.jsx). When it
+// plays, the hero's own entrance is skipped.
+export default function Hero({ builtByIntro = false }) {
   return (
     <section id="top" className="relative min-h-[100svh] flex items-center pt-32 pb-20">
       <div className="container mx-auto px-6 max-w-6xl grid lg:grid-cols-12 gap-16 items-center">
-        <motion.div variants={container} initial="hidden" animate="show" className="lg:col-span-7">
-          <motion.p
-            variants={item}
-            className="inline-flex flex-wrap items-center gap-3 rounded-full border border-border-color bg-surface/60 px-4 py-1.5 text-sm text-secondary-content mb-10"
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-            </span>
-            Available for internships & freelance — {personalInfo.location}
-          </motion.p>
-
+        <motion.div variants={container} initial={builtByIntro ? false : 'hidden'} animate="show" className="lg:col-span-7">
           <motion.h1
             variants={item}
-            className="font-serif font-normal text-[3.1rem] sm:text-7xl xl:text-[5.6rem] leading-[0.98] tracking-tight text-primary-content"
+            data-build="opening"
+            className="w-fit max-w-full font-serif font-normal text-[3.1rem] sm:text-7xl xl:text-[5.6rem] leading-[0.98] tracking-tight text-primary-content"
           >
-            {personalInfo.name}
+            <span data-intro-name>{personalInfo.name}</span>
             <span className="block mt-5 text-[1.75rem] sm:text-5xl xl:text-[3.5rem] leading-[1.1] whitespace-nowrap text-secondary-content">
               builds{' '}
               <RotatingWord words={personalInfo.rotatingWords} className="text-primary" />
             </span>
           </motion.h1>
 
-          <motion.p variants={item} className="mt-10 text-lg text-body-content max-w-lg leading-relaxed">
+          <motion.p variants={item} data-build="opening" className="mt-10 text-lg text-body-content max-w-lg leading-relaxed">
             Software engineering student at Ain Shams University, working across AI, embedded systems,
             networking and the web — from the microcontroller to the model.
           </motion.p>
 
-          <motion.div variants={item} className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <motion.div variants={item} data-build="opening" className="mt-12 w-fit flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
               href="#projects"
               className="group inline-flex items-center gap-3 rounded-full bg-primary text-on-primary pl-6 pr-2 py-2 text-sm font-semibold hover:brightness-110 transition"
@@ -68,7 +60,8 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0 }}
+          data-build="opening"
+          initial={builtByIntro ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6, duration: 1.2 }}
           className="hidden lg:block lg:col-span-5"
