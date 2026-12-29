@@ -60,8 +60,8 @@ export default function About() {
                   className="group grid sm:grid-cols-12 gap-2 sm:gap-6 py-7 border-b border-border-color"
                 >
                   <span className="sm:col-span-1 font-mono text-xs text-primary pt-2">0{i + 1}</span>
-                  <h3 className="sm:col-span-4 font-serif text-2xl text-primary-content group-hover:italic">{f.title}</h3>
-                  <p className="sm:col-span-7 text-secondary-content leading-relaxed">{f.text}</p>
+                  <h3 className="sm:col-span-5 xl:col-span-4 sm:whitespace-nowrap font-serif text-2xl text-primary-content group-hover:italic">{f.title}</h3>
+                  <p className="sm:col-span-6 xl:col-span-7 text-secondary-content leading-relaxed">{f.text}</p>
                 </motion.li>
               ))}
             </ul>
