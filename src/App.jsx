@@ -107,7 +107,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {playIntro && <AgentIntro onOpened={finishIntro} />}
+      {introPlaying && <AgentIntro onDone={finishIntro} />}
 
       <div className="min-h-screen transition-colors duration-300 bg-background text-primary-content">
         <ScrollProgress />

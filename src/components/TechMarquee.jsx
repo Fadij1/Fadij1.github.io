@@ -20,7 +20,7 @@ export default function TechMarquee() {
   );
 
   return (
-    <div data-build className="relative py-7 border-y border-border-color overflow-hidden group [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
+    <div className="relative py-7 border-y border-border-color overflow-hidden group [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
       <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
         {row(false)}
         {row(true)}

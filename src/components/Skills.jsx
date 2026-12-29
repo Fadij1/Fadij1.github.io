@@ -16,7 +16,7 @@ export default function Skills() {
           />
         </div>
 
-        <dl data-build className="lg:col-span-8 border-t border-border-color">
+        <dl className="lg:col-span-8 border-t border-border-color">
           {Object.entries(skills).map(([category, list], index) => (
             <motion.div
               key={category}

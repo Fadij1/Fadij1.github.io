@@ -8,8 +8,7 @@ export default function SectionHeading({ index, eyebrow, title, subtitle, classN
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      data-build
-      className={`w-fit ${className}`}
+      className={className}
     >
       <div className="eyebrow flex items-center gap-3 mb-5">
         <span className="text-primary">{index}</span>

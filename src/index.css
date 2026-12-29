@@ -105,12 +105,6 @@
   }
 }
 
-/* When the agent cursors build the sections, they don't also fade in on scroll */
-.built-by-agents section:not(#top) [style*='opacity'] {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none !important;

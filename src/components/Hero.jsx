@@ -23,7 +23,7 @@ export default function Hero({ builtByIntro = false }) {
         <motion.div variants={container} initial={builtByIntro ? false : 'hidden'} animate="show" className="lg:col-span-7">
           <motion.h1
             variants={item}
-            data-build="opening"
+            data-build
             className="w-fit max-w-full font-serif font-normal text-[3.1rem] sm:text-7xl xl:text-[5.6rem] leading-[0.98] tracking-tight text-primary-content"
           >
             <span data-intro-name>{personalInfo.name}</span>
@@ -33,12 +33,12 @@ export default function Hero({ builtByIntro = false }) {
             </span>
           </motion.h1>
 
-          <motion.p variants={item} data-build="opening" className="mt-10 text-lg text-body-content max-w-lg leading-relaxed">
+          <motion.p variants={item} data-build className="mt-10 text-lg text-body-content max-w-lg leading-relaxed">
             Software engineering student at Ain Shams University, working across AI, embedded systems,
             networking and the web — from the microcontroller to the model.
           </motion.p>
 
-          <motion.div variants={item} data-build="opening" className="mt-12 w-fit flex flex-wrap items-center gap-x-8 gap-y-4">
+          <motion.div variants={item} data-build className="mt-12 w-fit flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
               href="#projects"
               className="group inline-flex items-center gap-3 rounded-full bg-primary text-on-primary pl-6 pr-2 py-2 text-sm font-semibold hover:brightness-110 transition"
@@ -60,7 +60,7 @@ export default function Hero({ builtByIntro = false }) {
         </motion.div>
 
         <motion.div
-          data-build="opening"
+          data-build
           initial={builtByIntro ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6, duration: 1.2 }}
