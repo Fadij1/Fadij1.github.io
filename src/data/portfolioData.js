@@ -243,7 +243,6 @@ export const skills = {
   "AI Engineering": ["Transformers", "RAG", "MCP", "LLM APIs", "spaCy", "YOLOv8", "OpenCV", "faster-whisper", "n8n"],
   Languages: ["Python", "R", "MS-SQL", "Java", "C++", "C", "JavaScript", "Apex", "MATLAB"], 
   Web: ["Next.js", "Laravel", "React.js", "Node.js", "Express.js","Lightning Web Components(LWC)", "MongoDB","SOQL", "JWT Auth", "REST APIs"], 
-  Embedded: ["Embedded C", "ARM Cortex-M (Tiva C)", "UART", "I2C", "GPIO", "timers", "ISRs"], 
   Tools: ["Git/GitHub", "Jira", "Docker","Salesforce", "VS Code", "Postman", "MATLAB", "Simulink", "Xilinx Vivado", "QuestaSim"], 
   "Soft Skills": ["Agile Methodology", "Technical Leadership", "Cross-functional Collaboration", "Problem Solving"] 
 };
