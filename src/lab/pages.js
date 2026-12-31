@@ -179,8 +179,9 @@ function projectPage(project, number) {
 function contentsPage(goToProject) {
   const rows = Math.ceil(projects.length / 2);
   const x = [580, 1040];
+  const pitch = Math.min(118, 800 / rows); // closer together once the list gets long
   const hots = projects.map((p, i) => ({
-    x: x[Math.floor(i / rows)] - 20, y: 168 + (i % rows) * 118, w: 420, h: 96, action: { type: 'jump', ...goToProject(i) },
+    x: x[Math.floor(i / rows)] - 20, y: 168 + (i % rows) * pitch, w: 420, h: pitch - 14, action: { type: 'jump', ...goToProject(i) },
   }));
   return {
     label: 'Contents',
@@ -197,9 +198,9 @@ function contentsPage(goToProject) {
       hots.forEach((h, i) => {
         const on = hover === i;
         setText(ctx, `500 24px ${SANS}`, on ? '#2463eb' : '#9aa0ae', 0);
-        ctx.fillText(String(i + 1).padStart(2, '0'), h.x + 20, h.y + 60);
+        ctx.fillText(String(i + 1).padStart(2, '0'), h.x + 20, h.y + h.h / 2 + 12);
         setText(ctx, `500 36px ${SANS}`, on ? '#2463eb' : '#141824', -1.2);
-        ctx.fillText(pageDesigns[projects[i].id]?.short ?? projects[i].title, h.x + 70 + (on ? 10 : 0), h.y + 62, 330);
+        ctx.fillText(pageDesigns[projects[i].id]?.short ?? projects[i].title, h.x + 70 + (on ? 10 : 0), h.y + h.h / 2 + 14, 330);
       });
       setText(ctx, `400 26px ${SANS}`, '#7b8191', -0.3);
       ctx.fillText(personalInfo.name, M + 10, PAGE_H - 62);

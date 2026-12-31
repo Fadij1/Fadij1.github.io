@@ -363,7 +363,133 @@ def mips():
     return update
 
 
-SCENES = [yolo, balancer, aegis, marketplace, locker, dino, elearning, rating, motor, washer, mips]
+def air():
+    """Pollution by month: towers rise in winter, sink in the monsoon, and dust hangs over them."""
+    world('#c9752f', '#1a0d0a', (.62, .40), .78, '#ffcf9a', .4)
+    camera((-6.4, -9.6, 6.0), (.35, 0, .55), 37, (-.165, .125))
+    box((400, 400, .1), mat('#1c110d', metal=.2, rough=.55), loc=(0, 0, -.05))
+    season = [1, .86, .7, .62, .58, .4, .24, .2, .28, .6, .88, 1]   # January to December
+    scale = ['#3fbf7f', '#b9cf45', '#ffc23d', '#ff8a2e', '#f0472e']
+    random.seed(4)
+    towers = []
+    for row in range(5):
+        for m, level in enumerate(season):
+            h = max(.12, level * (.72 + .14 * row) + random.uniform(-.09, .09))
+            e = empty(((m - 5.5) * .56, (row - 2) * .62, 0))
+            c = scale[min(4, int(h * 4.1))]
+            box((.42, .46, 1), mat(c, rough=.35, coat=.5, emit=.18), bevel=.045, parent=e, loc=(0, 0, .5))
+            towers.append((e, h * 2.0, m, row))
+    dust = [(ball(random.uniform(.018, .05), mat('#ffd9a6', emit=3.2), detail=8), random.uniform(-3.6, 3.9), random.uniform(-2.2, 2.0), random.uniform(.9, 2.6), random.random()) for _ in range(70)]
+    light((-5, -6, 8), (0, 0, 0), 1000, 4, '#fff0dc'); light((7, 2, 3), (0, 0, 0), 900, 3, '#ff7a3a'); light((-6, 4, 5), (0, 0, 0), 160, 4, '#5f8dff')
+    def update(t):
+        for e, h, m, row in towers:
+            e.scale = (1, 1, max(.1, h * (1 + .16 * wave(t, 1, -m / 12 + row * .06))))
+        for b, x, y, z, ph in dust:
+            b.location = (x + .35 * wave(t, 1, ph), y, z + .28 * wave(t, 1, ph + .3))
+    return update
+
+
+def falcon():
+    """A booster comes down on its pad, settles, and lifts off again for the loop."""
+    world('#2f5f9e', '#050912', (.62, .45), .78, '#9cc4ff', .28)
+    camera((-3.2, -10.5, 2.6), (.1, 0, 1.55), 40, (-.15, .06))
+    white, dark, steel = mat('#f4f6f8', rough=.35, coat=.5), mat('#14171d', rough=.45, metal=.3), mat('#8d97a5', metal=.9, rough=.3)
+    r = empty()
+    cyl(.34, 3.0, white, .02, parent=r, loc=(0, 0, 2.0)); cyl(.345, .5, dark, .01, parent=r, loc=(0, 0, 3.62)); cyl(.345, .28, dark, .01, parent=r, loc=(0, 0, .56))
+    lathe([(.0, .42), (.2, .42), (.27, .2), (.24, .2), (.17, .4)], steel, parent=r)
+    for i in range(4):
+        a = empty(rot=(0, 0, PI / 4 + i * PI / 2), parent=r)
+        box((.34, .05, .3), steel, bevel=.012, parent=a, loc=(.54, 0, 3.55))                                      # grid fins
+        box((1.12, .10, .07), dark, bevel=.02, parent=a, loc=(.74, 0, .42), rot=(0, .62, 0)); cyl(.13, .05, dark, .012, parent=a, loc=(1.2, 0, .10))   # legs
+    flame, core = mat('#ff8a2e', emit=9), mat('#fff3d6', emit=16)
+    f = empty((0, 0, .2), parent=r)
+    lathe([(0, -1.5), (.10, -1.05), (.2, -.45), (.19, 0), (0, 0)], flame, parent=f); lathe([(0, -.85), (.08, -.5), (.11, 0), (0, .01)], core, parent=f)
+    cyl(2.5, .2, mat('#1b222e', metal=.3, rough=.5), .05, loc=(0, 0, -.1), steps=96)
+    marks = [mat('#ffc56b', emit=2) for _ in range(3)]
+    for m, R in zip(marks, (.75, 1.4, 2.1)): torus(R, .028, m, loc=(0, 0, .012))
+    box((60, 60, .1), mat('#0a1220', metal=.5, rough=.22), loc=(0, 0, -.32))
+    random.seed(9)
+    stars = [ball(random.uniform(.012, .03), mat('#dfeaff', emit=5), detail=6, loc=(random.uniform(-9, 11), 9, random.uniform(1.5, 9))) for _ in range(60)]
+    smoke = [(ball(.2, mat('#c8d2e0', rough=.95), detail=12), TAU * i / 14, random.uniform(.75, 1.2)) for i in range(14)]
+    light((-5, -7, 7), (0, 0, 1.5), 900, 3, '#eaf2ff'); light((6, 1, 3), (0, 0, 1.5), 900, 2, '#4d8dff'); under = light((0, -1.1, .5), (0, 0, 0), 0, 1, '#ffa04d')
+    def update(t):
+        high = smooth(t / .42) if t < .42 else 1 - smooth((t - .58) / .42)   # 0 in the air, 1 on the pad
+        z = .95 * (1 - high); burn = min(1, z / .22)
+        r.location = (0, 0, z + .02); r.scale = (.84, .84, .84); r.rotation_euler = (0, .035 * wave(t, 1, .1) * (1 - high), .25)
+        f.scale = (max(.001, burn), max(.001, burn), max(.001, burn * (.3 + .48 * z / .95) * (1 + .12 * wave(t, 12) + .08 * wave(t, 19, .3))))
+        under.data.energy = 260 * burn
+        for i, m in enumerate(marks): glow(m, 1.2 + 6 * high * max(0, wave(t, 3, -i * .16)) + 1.5 * burn)
+        near = max(0, 1 - z / .9) * burn
+        for b, a, k in smoke:
+            d = 1.0 + 1.1 * near * k; b.location = (d * math.cos(a), d * math.sin(a), .12 * near); b.scale = [max(.001, near * k)] * 3
+    return update
+
+
+def nova():
+    """A conversation: the bot is typing, the customer's words float in, a person stands by."""
+    world('#e6fff6', '#58bfa6', (.6, .5), .85, '#f0fffa', .8)
+    camera((0, -10, 1.6), (0, 0, .1), 45, (-.12, .08))
+    navy, white, coral, mint = mat('#14264a', rough=.4, coat=.5), mat('#ffffff', rough=.4, coat=.3), mat('#ff6f52', rough=.4, coat=.4), mat('#1f9d83', rough=.4, coat=.4)
+    def bubble(w, h, m, tail):
+        e = empty(); c = .30
+        pts = []
+        for cx, cy, a0 in ((w / 2 - c, h / 2 - c, 0), (-w / 2 + c, h / 2 - c, 1), (-w / 2 + c, -h / 2 + c, 2), (w / 2 - c, -h / 2 + c, 3)):
+            pts += [(cx + c * math.cos(PI / 2 * (a0 + k / 8)), cy + c * math.sin(PI / 2 * (a0 + k / 8))) for k in range(9)]
+        prism(pts, .34, m, bevel=.07, parent=e, rot=(PI / 2, 0, 0))
+        x = tail * (w / 2 - .55)
+        prism([(x - .24, -h / 2 + .06), (x + .24, -h / 2 + .06), (x + tail * .34, -h / 2 - .42)][::1 if tail > 0 else -1], .30, m, bevel=.05, parent=e, rot=(PI / 2, 0, 0))
+        return e
+    bot = bubble(2.9, 1.5, navy, -1)
+    dots = [ball(.17, mat('#7dffe0', emit=1.6), parent=bot, loc=(-.62 + i * .62, -.24, 0)) for i in range(3)]
+    user = bubble(2.3, 1.15, white, 1)
+    for w, y, m in ((1.55, .2, mint), (1.05, -.14, mat('#b9d9d0', rough=.6))): box((w, .06, .15), m, bevel=.028, parent=user, loc=(-(1.55 - w) / 2, -.2, y))
+    agent = bubble(1.5, .95, coral, -1)
+    ball(.14, white, parent=agent, loc=(0, -.2, .14)); lathe([(0, -.2), (.26, -.2), (.24, -.06), (.12, .02), (0, .03)], white, parent=agent, loc=(0, -.2, -.05))
+    bits = [(box((s, .14, .17), m, bevel=.06), h, ph) for s, m, h, ph in ((.6, white, (-1.15, .7, -1.75), 0), (.4, coral, (2.95, .6, -.55), .3), (.5, navy, (.1, .9, -1.95), .55), (.34, mint, (-1.7, .5, .1), .8), (.44, mint, (3.0, .8, 1.7), .15))]
+    light((-5, -7, 7), (0, 0, 0), 900, 4); light((6, -2, 2), (0, 0, 0), 320, 3, '#c8fff0')
+    def update(t):
+        bot.location = (-.15, 0, -.25 + .10 * wave(t)); bot.rotation_euler = (0, .03 * wave(t, 1, .2), .16 + .10 * wave(t, 1, .1))
+        user.location = (1.45, .5, 1.45 + .12 * wave(t, 1, .35)); user.rotation_euler = (0, -.04 * wave(t, 1, .1), -.22 + .10 * wave(t, 1, .4))
+        agent.location = (2.12, -.35, -.72 + .12 * wave(t, 1, .65)); agent.rotation_euler = (0, .05 * wave(t, 1, .5), -.12 + .12 * wave(t, 1, .7))
+        for i, d in enumerate(dots):
+            k = max(0, wave(t, 3, -i * .14)); d.location.z = .30 * k; glow(d.data.materials[0], .9 + 2.4 * k)
+        for b, h, ph in bits: b.location = (h[0], h[1], h[2] + .2 * wave(t, 1, ph)); b.rotation_euler = (.2 * wave(t, 1, ph), .3 * wave(t, 1, ph + .2), .4 * wave(t, 1, ph + .4))
+    return update
+
+
+def jarvis():
+    """The assistant's particle core, breathing with its voice."""
+    world('#0b4660', '#02060b', (.62, .45), .68, '#5cc8ff', .16)
+    camera((0, -10, 1.7), (0, 0, 0), 39, (-.14, .05))
+    core, cyan, gold = mat('#bff3ff', emit=6, emit_color='#6fdcff'), '#4fd2ff', mat('#ffc56b', emit=5)
+    heart = ball(.42, core)
+    N, shell, spin = 420, [], empty()
+    tint = [mat(cyan, emit=e) for e in (2.2, 4, 7)]
+    for i in range(N):
+        z = 1 - 2 * (i + .5) / N; a = i * PI * (3 - math.sqrt(5)); q = math.sqrt(1 - z * z)
+        shell.append((ball(.021 + .012 * (i % 3), tint[i % 3], detail=6, parent=spin), (q * math.cos(a), q * math.sin(a), z)))
+    rings = [torus(R, w, m) for R, w, m in ((1.72, .016, mat(cyan, emit=4)), (1.94, .026, mat('#1a6f93', emit=1.6)), (2.14, .014, gold))]
+    beads = [ball(.065, gold, detail=12) for _ in range(3)]
+    bars = []
+    for i in range(33):
+        m = mat(cyan, emit=3); bars.append((box((.055, .04, 1), m, bevel=.015, loc=((i - 16) * .115, -.6, -2.42)), m, abs(i - 16) / 16))
+    light((-4, -6, 5), (0, 0, 0), 300, 3, '#dff6ff'); light((5, 2, 1), (0, 0, 0), 500, 2, '#2a8dff')
+    def update(t):
+        voice = .5 + .3 * wave(t, 3) + .2 * wave(t, 5, .2)
+        heart.scale = [.9 + .28 * voice] * 3; glow(core, 4 + 5 * voice)
+        spin.rotation_euler = (.25, .1 * wave(t), TAU * t * .5 * 2)
+        for b, (x, y, z) in shell:
+            R = 1.24 + .18 * voice * math.sin(5 * z + TAU * 2 * t) * math.cos(3 * math.atan2(y, x)); b.location = (x * R, y * R, z * R)
+        for i, o in enumerate(rings): o.rotation_euler = (PI / 2 + (.5, -.35, .2)[i] + .15 * wave(t, 1, i * .3), (.35, .6, -.5)[i], 0)
+        for i, b in enumerate(beads):
+            o = rings[i]; o_m = o.rotation_euler.to_matrix(); a = TAU * (t * (1 if i % 2 else -1) + i / 3); R = (1.72, 1.94, 2.14)[i]
+            b.location = o_m @ Vector((R * math.cos(a), R * math.sin(a), 0))
+        for i, (o, m, d) in enumerate(bars):
+            h = (1 - d ** 1.5) * (.12 + .5 * abs(wave(t, 4, i * .07) * wave(t, 3, i * .11))) + .04; o.scale = (1, 1, h); glow(m, 1.5 + 9 * h)
+    return update
+
+
+SCENES = [air, falcon, nova, jarvis, yolo, balancer, aegis, marketplace, locker, dino, elearning, rating, motor, washer, mips]
 
 args = sys.argv[sys.argv.index('--') + 1:]
 out, mode, names = os.path.abspath(args[0]), args[1], args[2:]

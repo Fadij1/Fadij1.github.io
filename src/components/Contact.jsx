@@ -41,7 +41,7 @@ export default function Contact() {
             Let's work together.
           </h2>
           <p className="mt-8 text-lg text-secondary-content max-w-xl leading-relaxed">
-            Whether it's a network protocol, an AI model or a full-stack product, I'm always happy to talk
+            Whether it's a dataset, a model or an AI agent, I'm always happy to talk
             through a new engineering challenge.
           </p>
 

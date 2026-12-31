@@ -6,6 +6,10 @@
 //   light:    true when the artwork is bright and needs dark text
 // A project without an entry here still gets a page, with its title on a plain backdrop.
 export const pageDesigns = {
+  'india-air-quality': { short: 'Air quality', headline: ['Reading', "India's *air*"], art: 'air' },
+  'spacex-landing': { short: 'SpaceX landings', headline: ['Up, down,', '*upright*'], art: 'falcon' },
+  'nova-chatbot': { short: 'Nova chatbot', headline: ['It listens, then', 'calls a *human*'], art: 'nova', light: true },
+  'jarvis-assistant': { short: 'Jarvis assistant', headline: ['Say the word,', 'it *acts*'], art: 'jarvis' },
   'YOLO': { short: 'License plates', headline: ['Every plate,', '*read* at a glance'], art: 'yolo' },
   'distributed-load-balancer': { short: 'Load balancer', headline: ['Many GPUs,', 'one *calm* queue'], art: 'balancer' },
   'aegis': { short: 'Aegis Protocol', headline: ['Reliable, over', 'the *unreliable*'], art: 'aegis' },

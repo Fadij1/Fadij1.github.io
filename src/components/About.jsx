@@ -6,16 +6,16 @@ import SectionHeading from './fx/SectionHeading';
 
 const FOCUS = [
   {
+    title: 'Data science & ML',
+    text: 'Cleaning and exploring real datasets, testing hypotheses, and building models that classify, cluster and forecast, in Python and R.',
+  },
+  {
+    title: 'AI engineering',
+    text: 'Language and vision models put to work: chatbots, retrieval-augmented generation, computer vision and assistants that call tools.',
+  },
+  {
     title: 'AI & workflow automation',
     text: "Automated processes, n8n workflows and AI-agent integrations that streamline business operations under the 'We Automate It' initiative.",
-  },
-  {
-    title: 'Full-stack development',
-    text: 'Web applications, responsive dashboards and secure REST APIs with React, Node.js and friends.',
-  },
-  {
-    title: 'Embedded systems',
-    text: 'Low-level firmware, RTOS configuration and microcontroller programming for real-time applications.',
   },
 ];
 
@@ -44,8 +44,8 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="font-serif text-3xl md:text-4xl leading-[1.2] text-primary-content"
           >
-            I like systems you can reason about end to end — the interrupt that fires, the packet that drops,
-            the model that decides. <span className="text-secondary-content">Most of my work lives where hardware meets intelligent software.</span>
+            I like systems you can reason about end to end — the data that comes in, the pattern it hides,
+            the model that decides. <span className="text-secondary-content">Most of my work lives where data meets intelligent software.</span>
           </motion.p>
 
           {/* What I do */}

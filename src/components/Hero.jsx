@@ -34,8 +34,8 @@ export default function Hero({ builtByIntro = false }) {
           </motion.h1>
 
           <motion.p variants={item} data-build className="mt-10 text-lg text-body-content max-w-lg leading-relaxed">
-            Software engineering student at Ain Shams University, working across AI, embedded systems,
-            networking and the web — from the microcontroller to the model.
+            Software engineering student at Ain Shams University, working across data science, machine
+            learning and AI engineering — from raw data to the model that decides.
           </motion.p>
 
           <motion.div variants={item} data-build className="mt-12 w-fit flex flex-wrap items-center gap-x-8 gap-y-4">

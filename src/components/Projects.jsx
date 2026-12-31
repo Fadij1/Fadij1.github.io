@@ -15,7 +15,7 @@ export default function Projects() {
           index="02"
           eyebrow="Work"
           title="Selected work"
-          subtitle="All of Fady's projects live in the lab: one interactive book, from silicon to the cloud."
+          subtitle="All of Fady's projects live in the lab: one interactive book, data science and AI first."
         />
 
         <motion.a

@@ -1,9 +1,9 @@
 export const personalInfo = {
   name: "Fady John Fayek", 
 //  studentId: "22P0051",
-  headline: "Software Engineering Student building AI, Embedded, Networking, and Full-Stack Systems",
+  headline: "Software Engineering Student building Data Science, Machine Learning and AI Systems",
   // Hero line "builds ..." cycles through these, in order
-  rotatingWords: ["intelligent systems", "AI agents", "full-stack apps"],
+  rotatingWords: ["predictive models", "AI agents", "intelligent systems"],
   // Pop-up under the Fady.dev logo pointing visitors to the hidden terminal
   terminalHint: {
     title: "Psst —",
@@ -39,7 +39,41 @@ export const personalInfo = {
   ]
 };
 
+// In the order of the /lab book: the main data science and AI projects, then everything else
 export const projects = [
+  {
+    id: "india-air-quality",
+    title: "India Air Quality Analytics",
+    date: "12/2026",
+    category: "Data Science",
+    hook: "Big Data Analytics course: 435,000 pollution records, cleaned, tested, clustered and forecast in R.",
+    tech: ["R", "Hypothesis Testing", "Linear Regression", "K-Means", "SARIMA"],
+    description: "Team project analysing 435,742 air quality records from across India (1987-2015) in R. An audited cleaning pipeline fixes labels, city names and outliers and keeps 417,099 rows. On top of it: exploratory analysis by state, season and area type, Welch t-test and ANOVA on NO2 levels, a regression model for particulate matter (RSPM), K-Means clustering into three pollution regimes, and a SARIMA model that forecasts the national RSPM average 24 months ahead.",
+    architectureDetails: ["Audited Cleaning Pipeline", "ANOVA & K-Means Clustering", "24-Month SARIMA Forecast"],
+    demoType: "ml-flow"
+  },
+  {
+    id: "app-rating-predictor",
+    title: "App Rating & Success Predictor",
+    date: "05/2025",
+    category: "Machine Learning",
+    hook: "Machine Learning & Deep Learning ensemble model.",
+    tech: ["Machine Learning", "Deep Learning", "Random Forest"],
+    description: "Developed a hybrid Random Forest-Deep Learning ensemble with stacking regression to predict Google Play Store app ratings, leveraging advanced feature engineering, text processing, and large-scale data analysis for improved accuracy.",
+    architectureDetails: ["Hybrid Ensemble Model", "Stacking Regression", "Feature Engineering"],
+    demoType: "ml-flow"
+  },
+  {
+    id: "nova-chatbot",
+    title: "Nova: Support Chatbot with Human Handoff",
+    date: "12/2026",
+    category: "NLP",
+    hook: "NLP course project: understands 35 intents and knows when to call a human.",
+    tech: ["Python", "PyTorch", "Transformers", "spaCy", "scikit-learn"],
+    description: "A task-oriented customer support chatbot. An ensemble built around a fine-tuned RoBERTa model recognises 35 intents (0.99 macro-F1 on the test set), and a BERT tagger extracts details such as order numbers and devices. Policy questions are answered from a knowledge base with hybrid retrieval, a cross-encoder re-ranker and an extractive reader. When a customer is frustrated or asks for a person, Nova hands the conversation to an agent with a ticket and an automatic summary.",
+    architectureDetails: ["Intent & Slot Models", "Retrieval & Re-ranking", "Sentiment-Aware Handoff"],
+    demoType: "dl-flow"
+  },
   {
     id: "YOLO",
     title: "License Plate Detection & Recognition (YOLOv8)", 
@@ -52,14 +86,69 @@ export const projects = [
     demoType: "dl-flow"
   },
   {
+    id: "jarvis-assistant",
+    title: "J.A.R.V.I.S. Personal AI Assistant",
+    date: "11/2026",
+    category: "AI Agents",
+    hook: "A bilingual voice assistant that can control your laptop.",
+    tech: ["Python", "FastAPI", "faster-whisper", "MCP", "Next.js"],
+    description: "A voice assistant for Windows, still in active development. A wake word starts it, faster-whisper transcribes mixed Arabic and English speech on the GPU, and an LLM router (Groq, with OpenRouter as fallback) answers and calls tools through MCP servers for files, apps and system control. High-risk actions wait for approval, facts are remembered between sessions in SQLite, and a 3D particle HUD built with Next.js and Tauri reacts to its voice.",
+    architectureDetails: ["Voice Pipeline on the GPU", "MCP Tools with a Safety Gate", "Memory Across Sessions"],
+    demoType: "architecture"
+  },
+  {
     id: "distributed-load-balancer",
     title: "Distributed Load Balancing System for AI Workloads",
     date: "04/2026",
-    category: "Distributed Systems",
+    category: "AI Engineering",
     hook: "Distributed Computing course: load-balanced LLM inference and RAG.",
     tech: ["LLM Inference", "RAG", "Load Balancing", "GPU Scheduling"],
     description: "Developed a distributed computing system for Large Language Model (LLM) inference and RAG, implementing load balancing (Round Robin, Least Connections) and GPU task scheduling to optimize performance and resource utilization.",
     architectureDetails: ["Round Robin / Least Connections", "GPU Task Scheduling", "LLM Inference & RAG"],
+    demoType: "architecture"
+  },
+  {
+    id: "dino-agent",
+    title: "Autonomous Dino Run Agent", 
+    date: "11/2025",
+    category: "Reinforcement Learning",
+    hook: "Reinforcement Learning (AI) using Q-Learning.",
+    tech: ["Python", "Q-Learning", "PyGame"], 
+    description: "Developed a Python Q-Learning agent for the Chrome Dino game with a custom PyGame environment, dynamic state representation, and an Epsilon-Greedy strategy for autonomous optimal gameplay.", 
+    architectureDetails: ["Dynamic State Representation", "Epsilon-Greedy Strategy", "Reward Mapping"],
+    demoType: "rl-flow"
+  },
+  {
+    id: "spacex-landing",
+    title: "SpaceX Falcon 9 Landing Prediction",
+    date: "04/2026",
+    category: "Data Science",
+    hook: "IBM Data Science capstone: will the first stage land?",
+    tech: ["Python", "scikit-learn", "Pandas", "Plotly Dash", "Folium"],
+    description: "Capstone of the IBM Data Science certificate, from raw data to prediction. Launch records are collected from the SpaceX API and scraped from Wikipedia, cleaned and turned into features, then explored with charts, a Folium map of the launch sites and an interactive Plotly Dash dashboard. Logistic regression, SVM, decision tree and KNN classifiers are tuned with cross-validated grid search; the best reach 89% accuracy on held-out launches.",
+    architectureDetails: ["API & Web Scraping", "Folium Map & Dash Dashboard", "Grid-Searched Classifiers"],
+    demoType: "ml-flow"
+  },
+  {
+    id: "elearning-platform",
+    title: "E-Learning & Career Platform (ASP.NET MVC)",
+    date: "08/2025",
+    category: "Web",
+    hook: "MCV internship Capstone Project.",
+    tech: ["ASP.NET Core MVC", "SQL Server", "Python", "Flask", "Gemini AI"],
+    description: "Developed a full-featured LMS with ASP.NET Core MVC and SQL Server, including role-based portals, instructor dashboards, career simulation, secure admin panel, and an interactive Python Flask chatbot for web-based queries.",
+    architectureDetails: ["Role-based Portals", "Secure Admin Panel", "AI Chatbot Integration"],
+    demoType: "architecture"
+  },
+  {
+    id: "marketplace",
+    title: "Online Marketplace (MERN Stack)", 
+    date: "12/2025",
+    category: "Web",
+    hook: "Full-Stack Web Application.",
+    tech: ["React.js", "Node.js", "MongoDB", "JWT"], 
+    description: "Architected a full-featured MERN e-commerce platform with role-based access, secure JWT authentication, RESTful APIs for product and order management, and a Super User dashboard for real-time monitoring and system control.", 
+    architectureDetails: ["Role-based Access Control", "REST API architecture", "Real-time monitoring panel"],
     demoType: "architecture"
   },
   {
@@ -74,17 +163,6 @@ export const projects = [
     demoType: "network-flow"
   },
   {
-    id: "marketplace",
-    title: "Online Marketplace (MERN Stack)", 
-    date: "12/2025",
-    category: "Web",
-    hook: "Full-Stack Web Application.",
-    tech: ["React.js", "Node.js", "MongoDB", "JWT"], 
-    description: "Architected a full-featured MERN e-commerce platform with role-based access, secure JWT authentication, RESTful APIs for product and order management, and a Super User dashboard for real-time monitoring and system control.", 
-    architectureDetails: ["Role-based Access Control", "REST API architecture", "Real-time monitoring panel"],
-    demoType: "architecture"
-  },
-  {
     id: "door-locker",
     title: "Embedded Door Locker Security System", 
     date: "12/2025",
@@ -94,39 +172,6 @@ export const projects = [
     description: "Designed and implemented a dual-ECU security system on Tiva C microcontrollers with UART-based communication, hardware abstraction for peripherals, and integrated safety features including auto-lock, password retry, and alarm mechanisms.", 
     architectureDetails: ["Dual-ECU Design", "UART Communication", "Hardware Abstraction Layer"],
     demoType: "hardware-flow"
-  },
-  {
-    id: "dino-agent",
-    title: "Autonomous Dino Run Agent", 
-    date: "11/2025",
-    category: "AI",
-    hook: "Reinforcement Learning (AI) using Q-Learning.",
-    tech: ["Python", "Q-Learning", "PyGame"], 
-    description: "Developed a Python Q-Learning agent for the Chrome Dino game with a custom PyGame environment, dynamic state representation, and an Epsilon-Greedy strategy for autonomous optimal gameplay.", 
-    architectureDetails: ["Dynamic State Representation", "Epsilon-Greedy Strategy", "Reward Mapping"],
-    demoType: "rl-flow"
-  },
-  {
-    id: "elearning-platform",
-    title: "E-Learning & Career Platform (ASP.NET MVC)",
-    date: "08/2025",
-    category: "Web",
-    hook: "MCV internship Capstone Project.",
-    tech: ["ASP.NET Core MVC", "SQL Server", "Python", "Flask", "Gemini AI"],
-    description: "Developed a full-featured LMS with ASP.NET Core MVC and SQL Server, including role-based portals, instructor dashboards, career simulation, secure admin panel, and an interactive Python Flask chatbot for web-based queries.",
-    architectureDetails: ["Role-based Portals", "Secure Admin Panel", "AI Chatbot Integration"],
-    demoType: "architecture"
-  },
-  {
-    id: "app-rating-predictor",
-    title: "App Rating & Success Predictor",
-    date: "05/2025",
-    category: "AI",
-    hook: "Machine Learning & Deep Learning ensemble model.",
-    tech: ["Machine Learning", "Deep Learning", "Random Forest"],
-    description: "Developed a hybrid Random Forest-Deep Learning ensemble with stacking regression to predict Google Play Store app ratings, leveraging advanced feature engineering, text processing, and large-scale data analysis for improved accuracy.",
-    architectureDetails: ["Hybrid Ensemble Model", "Stacking Regression", "Feature Engineering"],
-    demoType: "ml-flow"
   },
   {
     id: "dc-motor-control",
@@ -194,10 +239,12 @@ export const certificatesAndVolunteering = [
 ];
 
 export const skills = {
-  Languages: ["C++", "C", "Java","Apex", "Python", "JavaScript", "MATLAB", "MS-SQL"], 
+  "Data Science & ML": ["Pandas", "NumPy", "scikit-learn", "PyTorch", "PySpark", "Plotly Dash", "Folium", "Hypothesis Testing", "Time Series Forecasting"],
+  "AI Engineering": ["Transformers", "RAG", "MCP", "LLM APIs", "spaCy", "YOLOv8", "OpenCV", "faster-whisper", "n8n"],
+  Languages: ["Python", "R", "MS-SQL", "Java", "C++", "C", "JavaScript", "Apex", "MATLAB"], 
   Web: ["Next.js", "Laravel", "React.js", "Node.js", "Express.js","Lightning Web Components(LWC)", "MongoDB","SOQL", "JWT Auth", "REST APIs"], 
   Embedded: ["Embedded C", "ARM Cortex-M (Tiva C)", "UART", "I2C", "GPIO", "timers", "ISRs"], 
-  Tools: ["Git/GitHub", "Jira", "Docker","Salesforce", "VS Code", "Postman", "MATLAB", "Simulink", "Xilinx Vivado", "QuestaSim", "PySpark"], 
+  Tools: ["Git/GitHub", "Jira", "Docker","Salesforce", "VS Code", "Postman", "MATLAB", "Simulink", "Xilinx Vivado", "QuestaSim"], 
   "Soft Skills": ["Agile Methodology", "Technical Leadership", "Cross-functional Collaboration", "Problem Solving"] 
 };
 

@@ -108,7 +108,7 @@ export default function InteractiveTerminal({ isOpen, onClose, onToggleTheme }) 
             ' / /_          OS: FadyOS v1.0.0 (React + Vite)',
             '/ __/          Host: ' + personalInfo.name,
             '/_/            Location: ' + personalInfo.location,
-            '               Focus: AI · Embedded · Networking · Full-Stack',
+            '               Focus: Data Science · Machine Learning · AI',
             '               Projects: ' + projects.length,
             '               Skills: ' + Object.values(skills).flat().length,
             '               Uptime: since 2004',
