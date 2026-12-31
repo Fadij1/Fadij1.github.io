@@ -21,7 +21,7 @@ export const personalInfo = {
     {
       school: "Ain Shams University", 
       degree: "Software Engineering", 
-      period: "09/2022 - 07/2027", 
+      period: "09/2022 - 06/2027", 
       location: "Cairo, Egypt",
       gpa: "3.15/4" 
     },
