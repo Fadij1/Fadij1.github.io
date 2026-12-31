@@ -32,6 +32,20 @@ def glow(m, strength):
     m.node_tree.nodes[m['bsdf']].inputs['Emission Strength'].default_value = strength
 
 
+def fade(m, near, far):
+    """Dissolves a floor into the backdrop between two distances from the origin, so it has no horizon."""
+    t = m.node_tree
+    N, link = t.nodes.new, t.links.new
+    out = next(n for n in t.nodes if n.type == 'OUTPUT_MATERIAL')
+    geo, ln, ramp, clear, mix = (N(f'ShaderNode{k}') for k in ('NewGeometry', 'VectorMath', 'MapRange', 'BsdfTransparent', 'MixShader'))
+    ln.operation, ramp.interpolation_type = 'LENGTH', 'SMOOTHSTEP'
+    ramp.inputs['From Min'].default_value, ramp.inputs['From Max'].default_value = near, far
+    link(geo.outputs['Position'], ln.inputs[0]); link(ln.outputs['Value'], ramp.inputs['Value']); link(ramp.outputs['Result'], mix.inputs[0])
+    link(t.nodes[m['bsdf']].outputs[0], mix.inputs[1]); link(clear.outputs[0], mix.inputs[2]); link(mix.outputs[0], out.inputs[0])
+    m.surface_render_method = 'BLENDED'
+    return m
+
+
 def add(mesh, material=None, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), smooth=True):
     o = bpy.data.objects.new('o', mesh)
     bpy.context.scene.collection.objects.link(o)

@@ -365,9 +365,9 @@ def mips():
 
 def air():
     """Pollution by month: towers rise in winter, sink in the monsoon, and dust hangs over them."""
-    world('#c9752f', '#1a0d0a', (.62, .40), .78, '#ffcf9a', .4)
+    world('#a9602a', '#1a0d0a', (.62, .40), .78, '#ffcf9a', .4)
     camera((-6.4, -9.6, 6.0), (.35, 0, .55), 37, (-.165, .125))
-    box((400, 400, .1), mat('#1c110d', metal=.2, rough=.55), loc=(0, 0, -.05))
+    box((400, 400, .1), fade(mat('#1c110d', metal=.2, rough=.55), 4, 15), loc=(0, 0, -.05))
     season = [1, .86, .7, .62, .58, .4, .24, .2, .28, .6, .88, 1]   # January to December
     scale = ['#3fbf7f', '#b9cf45', '#ffc23d', '#ff8a2e', '#f0472e']
     random.seed(4)
