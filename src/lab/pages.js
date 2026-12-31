@@ -1,6 +1,10 @@
 import { personalInfo, projects } from '../data/portfolioData';
 import { pageDesigns } from './labContent';
 
+// Imported, so that the build puts a fingerprint in each file's name: when an artwork changes, so
+// does its address, and no browser keeps showing its old copy
+const artwork = import.meta.glob('./art/*.{jpg,mp4}', { eager: true, query: '?url', import: 'default' });
+
 // Every page has two layers: `art` (an image, video or canvas) and, above it, a canvas with the
 // type, drawn in these units by draw(). Only the art changes while a page is in motion:
 //   art()   the current source for the art layer, if the page has one
@@ -114,14 +118,14 @@ function projectPage(project, number) {
     dark: !design.light,
     hots: [{ ...PILL, action: { type: 'project', project } }],
     async load() {
-      if (design.art) poster = await loadImage(`/lab/art/${design.art}.jpg`);
+      if (design.art) poster = await loadImage(artwork[`./art/${design.art}.jpg`]);
     },
     /** Start or stop the artwork loop. The video is only fetched the first time it is needed. */
     play(on) {
       if (!design.art) return;
       if (on && !video) {
         video = document.createElement('video');
-        Object.assign(video, { src: `/lab/art/${design.art}.mp4`, muted: true, loop: true, playsInline: true, width: 1152, height: 768 });
+        Object.assign(video, { src: artwork[`./art/${design.art}.mp4`], muted: true, loop: true, playsInline: true, width: 1152, height: 768 });
       }
       if (on) video.play().catch(() => {});
       else video?.pause();

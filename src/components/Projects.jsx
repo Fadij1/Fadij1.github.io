@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { projects } from '../data/portfolioData';
+import labPreview from '../lab/preview.webp';
 import SectionHeading from './fx/SectionHeading';
 
 // The projects themselves live in the lab (/lab/), an interactive book built from the
@@ -28,7 +29,7 @@ export default function Projects() {
         >
           <div className="overflow-hidden">
             <img
-              src="/lab/preview.webp"
+              src={labPreview}
               alt="The lab: an open book of projects on a dark wooden desk, with a page mid-turn"
               width="1600"
               height="840"

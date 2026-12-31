@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Renders the page loops and encodes them to public/lab/art/<scene>.mp4 + .jpg (first frame).
+# Renders the page loops and encodes them to src/lab/art/<scene>.mp4 + .jpg (first frame).
 # usage: tools/blender/build-art.sh [scene ...]   (run from the repo root, needs Blender + ffmpeg)
 set -e
-here="$(dirname "$0")"; out=public/lab/art; tmp="$(cygpath -m "$(mktemp -d)")"; mkdir -p "$out"
+here="$(dirname "$0")"; out=src/lab/art; tmp="$(cygpath -m "$(mktemp -d)")"; mkdir -p "$out"
 all=("$@"); [ ${#all[@]} -eq 0 ] && all=(air falcon nova jarvis yolo balancer aegis marketplace locker dino elearning rating motor washer mips)
 job() {
   "$here/run.sh" "$here/scenes.py" "$tmp" anim "$@" | grep -iE 'error|trace' || true

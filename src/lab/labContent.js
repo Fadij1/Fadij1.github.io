@@ -2,7 +2,7 @@
 // data/portfolioData.js; this only adds the page design, keyed by project id.
 //   short:    name in the book's table of contents
 //   headline: two lines; *word* is set in the italic serif
-//   art:      /lab/art/<art>.mp4 + .jpg, rendered by tools/blender/build-art.sh
+//   art:      ./art/<art>.mp4 + .jpg, rendered by tools/blender/build-art.sh
 //   light:    true when the artwork is bright and needs dark text
 // A project without an entry here still gets a page, with its title on a plain backdrop.
 export const pageDesigns = {
