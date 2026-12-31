@@ -39,29 +39,29 @@ export const personalInfo = {
   ]
 };
 
-// In the order of the /lab book: the main data science and AI projects, then everything else
+// In the order of the /lab book
 export const projects = [
   {
-    id: "india-air-quality",
-    title: "India Air Quality Analytics",
-    date: "12/2026",
-    category: "Data Science",
-    hook: "Big Data Analytics course: 435,000 pollution records, cleaned, tested, clustered and forecast in R.",
-    tech: ["R", "Hypothesis Testing", "Linear Regression", "K-Means", "SARIMA"],
-    description: "Team project analysing 435,742 air quality records from across India (1987-2015) in R. An audited cleaning pipeline fixes labels, city names and outliers and keeps 417,099 rows. On top of it: exploratory analysis by state, season and area type, Welch t-test and ANOVA on NO2 levels, a regression model for particulate matter (RSPM), K-Means clustering into three pollution regimes, and a SARIMA model that forecasts the national RSPM average 24 months ahead.",
-    architectureDetails: ["Audited Cleaning Pipeline", "ANOVA & K-Means Clustering", "24-Month SARIMA Forecast"],
-    demoType: "ml-flow"
+    id: "YOLO",
+    title: "License Plate Detection & Recognition (YOLOv8)", 
+    date: "04/2026",
+    category: "Deep Learning",
+    hook: "Deep learning & computer vision: Egyptian license plate extraction and character recognition.",
+    tech: ["Python", "YOLOv8", "OpenCV", "PyTorch", "EasyOCR"], 
+    description: "Egyptian car license plate extraction by applying filters and object detection using computer vision, then recognising characters and objects using deep learning. Built with a YOLOv8 detector, OpenCV preprocessing, PyTorch training, and EasyOCR text extraction.", 
+    architectureDetails: ["YOLOv8 Model Architecture", "OpenCV Image Preprocessing", "EasyOCR Text Extraction"],
+    demoType: "dl-flow"
   },
   {
-    id: "app-rating-predictor",
-    title: "App Rating & Success Predictor",
-    date: "05/2025",
-    category: "Machine Learning",
-    hook: "Machine Learning & Deep Learning ensemble model.",
-    tech: ["Machine Learning", "Deep Learning", "Random Forest"],
-    description: "Developed a hybrid Random Forest-Deep Learning ensemble with stacking regression to predict Google Play Store app ratings, leveraging advanced feature engineering, text processing, and large-scale data analysis for improved accuracy.",
-    architectureDetails: ["Hybrid Ensemble Model", "Stacking Regression", "Feature Engineering"],
-    demoType: "ml-flow"
+    id: "dino-agent",
+    title: "Autonomous Dino Run Agent", 
+    date: "11/2025",
+    category: "Reinforcement Learning",
+    hook: "Reinforcement Learning (AI) using Q-Learning.",
+    tech: ["Python", "Q-Learning", "PyGame"], 
+    description: "Developed a Python Q-Learning agent for the Chrome Dino game with a custom PyGame environment, dynamic state representation, and an Epsilon-Greedy strategy for autonomous optimal gameplay.", 
+    architectureDetails: ["Dynamic State Representation", "Epsilon-Greedy Strategy", "Reward Mapping"],
+    demoType: "rl-flow"
   },
   {
     id: "nova-chatbot",
@@ -75,26 +75,15 @@ export const projects = [
     demoType: "dl-flow"
   },
   {
-    id: "YOLO",
-    title: "License Plate Detection & Recognition (YOLOv8)", 
-    date: "04/2026",
-    category: "Deep Learning",
-    hook: "Deep learning & computer vision: Egyptian license plate extraction and character recognition.",
-    tech: ["Python", "YOLOv8", "OpenCV", "PyTorch", "EasyOCR"], 
-    description: "Egyptian car license plate extraction by applying filters and object detection using computer vision, then recognising characters and objects using deep learning. Built with a YOLOv8 detector, OpenCV preprocessing, PyTorch training, and EasyOCR text extraction.", 
-    architectureDetails: ["YOLOv8 Model Architecture", "OpenCV Image Preprocessing", "EasyOCR Text Extraction"],
-    demoType: "dl-flow"
-  },
-  {
-    id: "jarvis-assistant",
-    title: "J.A.R.V.I.S. Personal AI Assistant",
-    date: "11/2026",
-    category: "AI Agents",
-    hook: "A bilingual voice assistant that can control your laptop.",
-    tech: ["Python", "FastAPI", "faster-whisper", "MCP", "Next.js"],
-    description: "A voice assistant for Windows, still in active development. A wake word starts it, faster-whisper transcribes mixed Arabic and English speech on the GPU, and an LLM router (Groq, with OpenRouter as fallback) answers and calls tools through MCP servers for files, apps and system control. High-risk actions wait for approval, facts are remembered between sessions in SQLite, and a 3D particle HUD built with Next.js and Tauri reacts to its voice.",
-    architectureDetails: ["Voice Pipeline on the GPU", "MCP Tools with a Safety Gate", "Memory Across Sessions"],
-    demoType: "architecture"
+    id: "india-air-quality",
+    title: "India Air Quality Analytics",
+    date: "12/2026",
+    category: "Data Science",
+    hook: "Big Data Analytics course: 435,000 pollution records, cleaned, tested, clustered and forecast in R.",
+    tech: ["R", "Hypothesis Testing", "Linear Regression", "K-Means", "SARIMA"],
+    description: "Team project analysing 435,742 air quality records from across India (1987-2015) in R. An audited cleaning pipeline fixes labels, city names and outliers and keeps 417,099 rows. On top of it: exploratory analysis by state, season and area type, Welch t-test and ANOVA on NO2 levels, a regression model for particulate matter (RSPM), K-Means clustering into three pollution regimes, and a SARIMA model that forecasts the national RSPM average 24 months ahead.",
+    architectureDetails: ["Audited Cleaning Pipeline", "ANOVA & K-Means Clustering", "24-Month SARIMA Forecast"],
+    demoType: "ml-flow"
   },
   {
     id: "distributed-load-balancer",
@@ -108,15 +97,37 @@ export const projects = [
     demoType: "architecture"
   },
   {
-    id: "dino-agent",
-    title: "Autonomous Dino Run Agent", 
-    date: "11/2025",
-    category: "Reinforcement Learning",
-    hook: "Reinforcement Learning (AI) using Q-Learning.",
-    tech: ["Python", "Q-Learning", "PyGame"], 
-    description: "Developed a Python Q-Learning agent for the Chrome Dino game with a custom PyGame environment, dynamic state representation, and an Epsilon-Greedy strategy for autonomous optimal gameplay.", 
-    architectureDetails: ["Dynamic State Representation", "Epsilon-Greedy Strategy", "Reward Mapping"],
-    demoType: "rl-flow"
+    id: "app-rating-predictor",
+    title: "App Rating & Success Predictor",
+    date: "05/2025",
+    category: "Machine Learning",
+    hook: "Machine Learning & Deep Learning ensemble model.",
+    tech: ["Machine Learning", "Deep Learning", "Random Forest"],
+    description: "Developed a hybrid Random Forest-Deep Learning ensemble with stacking regression to predict Google Play Store app ratings, leveraging advanced feature engineering, text processing, and large-scale data analysis for improved accuracy.",
+    architectureDetails: ["Hybrid Ensemble Model", "Stacking Regression", "Feature Engineering"],
+    demoType: "ml-flow"
+  },
+  {
+    id: "aegis",
+    title: "Aegis Protocol: Reliable UDP Transport", 
+    date: "12/2025",
+    category: "Networking",
+    hook: "Engineered a reliable application-layer protocol over UDP.",
+    tech: ["Python", "Socket Programming", "UDP"], 
+    description: "Engineered a reliable application-layer protocol over UDP with Stop-and-Wait ARQ, optimized binary packet design under strict MTU constraints, robust error control, and a custom simulation environment to validate performance under packet loss and latency.", 
+    architectureDetails: ["Stop-and-Wait ARQ", "Binary Packet Constraints", "Packet Loss Simulation"],
+    demoType: "network-flow"
+  },
+  {
+    id: "jarvis-assistant",
+    title: "J.A.R.V.I.S. Personal AI Assistant",
+    date: "11/2026",
+    category: "AI Agents",
+    hook: "A bilingual voice assistant that can control your laptop.",
+    tech: ["Python", "FastAPI", "faster-whisper", "MCP", "Next.js"],
+    description: "A voice assistant for Windows, still in active development. A wake word starts it, faster-whisper transcribes mixed Arabic and English speech on the GPU, and an LLM router (Groq, with OpenRouter as fallback) answers and calls tools through MCP servers for files, apps and system control. High-risk actions wait for approval, facts are remembered between sessions in SQLite, and a 3D particle HUD built with Next.js and Tauri reacts to its voice.",
+    architectureDetails: ["Voice Pipeline on the GPU", "MCP Tools with a Safety Gate", "Memory Across Sessions"],
+    demoType: "architecture"
   },
   {
     id: "spacex-landing",
@@ -150,17 +161,6 @@ export const projects = [
     description: "Architected a full-featured MERN e-commerce platform with role-based access, secure JWT authentication, RESTful APIs for product and order management, and a Super User dashboard for real-time monitoring and system control.", 
     architectureDetails: ["Role-based Access Control", "REST API architecture", "Real-time monitoring panel"],
     demoType: "architecture"
-  },
-  {
-    id: "aegis",
-    title: "Aegis Protocol: Reliable UDP Transport", 
-    date: "12/2025",
-    category: "Networking",
-    hook: "Engineered a reliable application-layer protocol over UDP.",
-    tech: ["Python", "Socket Programming", "UDP"], 
-    description: "Engineered a reliable application-layer protocol over UDP with Stop-and-Wait ARQ, optimized binary packet design under strict MTU constraints, robust error control, and a custom simulation environment to validate performance under packet loss and latency.", 
-    architectureDetails: ["Stop-and-Wait ARQ", "Binary Packet Constraints", "Packet Loss Simulation"],
-    demoType: "network-flow"
   },
   {
     id: "door-locker",

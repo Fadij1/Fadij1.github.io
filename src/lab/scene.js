@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { LeafGeometry, W, H, ease } from './leaf';
+import { LeafGeometry, W, H, ease, spineHeight } from './leaf';
 import { PAGE_W, PAGE_H, drawLogo } from './pages';
 
 const LEAF_T = 0.013;
@@ -250,6 +250,14 @@ export async function createLab(container, pages, { onChange, onAction, reducedM
     it.target = 0;
     it.wait = 0;
   }
+  // The outer leaves follow their cover: heights such that their middle is on the cover's, and
+  // how far off it they lie
+  for (const [leaf, cover, side] of [[items[1], items[0], -1], [items[last - 1], items[last], 1]]) {
+    const middle = (cover.t - leaf.t) / 2;
+    leaf.y0 = cover.y0 + middle;
+    leaf.y1 = cover.y1 + middle;
+    leaf.glue = (side * (cover.t + leaf.t)) / 2;
+  }
   const spine = new THREE.Mesh(new THREE.BoxGeometry(1, 1, H + 0.12), boardMat);
   spine.castShadow = true;
   body.add(spine);
@@ -268,11 +276,10 @@ export async function createLab(container, pages, { onChange, onAction, reducedM
       // the closed cover opens a crack when you point at it
       if (i === 0) u = Math.max(u, hoverLift * 0.2);
       if (it.cover) {
-        const a = Math.PI * ease(u);
-        it.cover.position.y = it.y0 + (it.y1 - it.y0) * ease(u) + it.t / 2;
-        it.cover.rotation.z = a;
+        it.cover.position.y = spineHeight(it.y0, it.y1, ease(u)) + it.t / 2;
+        it.cover.rotation.z = Math.PI * ease(u);
       } else if (it.posed !== it.u + open * 10) {
-        it.geometry.bend(it.u, it.y0, it.y1, it.lag, open);
+        it.geometry.bend(it.u, it.y0, it.y1, it.lag, open, it.glue);
         it.posed = it.u + open * 10;
       }
     });
